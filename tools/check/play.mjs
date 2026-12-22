@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core'; import fs from 'fs';
+// node play.mjs outprefix steps.json  : steps = [[js, waitMs, shot?], ...]
+const out = process.argv[2], steps = JSON.parse(fs.readFileSync(process.argv[3], 'utf8')); const url = process.env.URL_ ?? 'http://localhost:5173/?bot=1';
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', ...(process.env.NV ? ['--force_high_performance_gpu'] : [])] });
+const p = await b.newPage({ viewport: { width: Number(process.env.W ?? 1280), height: Number(process.env.H ?? 720) } }); const errs = []; p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning' && !/X4122|X4008|X3595|X4000/.test(m.text())) errs.push(m.text().slice(0, 900)); }); p.on('pageerror', (e) => errs.push('PE ' + e.message + ' ' + (e.stack || '').slice(0, 500)));
+await p.goto(url); try { await p.waitForFunction(() => window.G && window.menu, null, { timeout: 50000, polling: 200 }); } catch { errs.push('timeout'); } await p.waitForTimeout(1200);
+await p.evaluate(() => { window.G.input.lock = () => {}; window.G.input.free = true; window.G.gfx.auto = false; });
+let i = 0; for (const [js, w, shot] of steps) { try { const r = await p.evaluate(js); if (r !== undefined && r !== null) console.log(i, JSON.stringify(r).slice(0, 700)); } catch (e) { console.log(i, 'ERR', e.message.slice(0, 400)); } await p.waitForTimeout(w); if (shot) { await p.screenshot({ path: `${out}_${shot}.jpg`, type: 'jpeg', quality: 84 }); } i++; }
+const f0 = await p.evaluate(() => window.__f); await p.waitForTimeout(1500); const f1 = await p.evaluate(() => window.__f); console.log('FPS', (f1 - f0) / 1.5, await p.evaluate(() => { const r = window.G?.gfx.renderer; return r ? { calls: r.info.render.calls, tris: r.info.render.triangles, geo: r.info.memory.geometries, tex: r.info.memory.textures, prog: r.info.programs.length } : null; }));
+console.log([...new Set(errs)].slice(0, 8).join('\n')); await b.close();
