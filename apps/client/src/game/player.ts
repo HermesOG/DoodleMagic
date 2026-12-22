@@ -68,6 +68,8 @@ export class Player implements Caster {
     this.ground = g; if (g && !wasG) { const k = clamp(-fallV / 22); this.dip = -0.05 - k * 0.22; if (k > 0.2) { G.snd.play('land', { g: k }); G.fx.emit({ mode: 'mix', n: 8, p: this.pos, ringR: 0.4, c: '#8d7b68', t: [P.smoke, P.smoke2], speed: [0.5, 1.5], flat: true, life: [0.4, 0.8], size: [0.4, 0.8], grow: 2, alpha: 0.35 * k }); } const f = this.onLand; this.onLand = null; f?.(); }
     if (g) { const hs = Math.hypot(this.vel.x, this.vel.z); this.stepD += hs * dt; this.bob += hs * dt * 1.15; if (this.stepD > 2.9) { this.stepD = 0; G.snd.play(['step1', 'step2', 'step3', 'step4'], { g: 0.55 }); } if (Math.abs(this.pos.x) < 27 && Math.abs(this.pos.z) < 27) this.safe.lerp(this.pos, 0.1); }
   }
+  /** заглушить стук сердца: вне боя его некому остановить */
+  calm() { this.heart?.stop(); this.heart = null; }
   private fell() { if (!G.playing) { this.pos.copy(this.safe).setY(this.safe.y + 0.5); this.vel.set(0, 0, 0); return; } this.inv = 0; if (G.mode === 'pvp') { this.hurt(999, null, { pierce: true, by: G.time - this.lastByT < 5 ? this.lastBy : -1 }); if (!this.alive) return; } this.hurt(20, null, { pierce: true }); this.pos.copy(this.safe).setY(this.safe.y + 0.6); this.vel.set(0, 0, 0); this.inv = 1.5; G.gfx.flash = 1; G.gfx.flashCol.set(EL[this.el].c); G.hud.toast('Ветер вернул тебя на площадь'); }
   lastBy = -1; lastByT = -99;
   private camera(dt: number) {
