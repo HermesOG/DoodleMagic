@@ -66,7 +66,8 @@ export function patch<T extends Material>(m: T, o: PatchOpts = {}): T {
         ${o.lm ? `vec3 lm = texture2D(uLM, vLM).rgb; lm *= lm; float fl = .92 + .08 * sin(uTime * 7. + vWP.x * .3) * sin(uTime * 4.3 + vWP.z * .4);
         vec3 ind = amb * lm.r + uLamp * lm.g * 3.4 * fl + uSunCol * lm.b * 1.5; reflectedLight.indirectSpecular *= clamp(lm.r * 1.5, 0., 1.);`
         : 'vec3 ind = amb;'}
-        reflectedLight.indirectDiffuse = ind * diffuseColor.rgb * (1. - metalnessFactor * .7); }`);
+        reflectedLight.indirectDiffuse = ind * diffuseColor.rgb * (1. - metalnessFactor * .7);
+        ${o.lm ? 'reflectedLight.directDiffuse = min(reflectedLight.directDiffuse, vec3(2.2));' : 'vec3 dd = reflectedLight.directDiffuse; reflectedLight.directDiffuse = dd / (1. + max(0., max(dd.r, max(dd.g, dd.b)) - .35) * 1.3); reflectedLight.directSpecular = min(reflectedLight.directSpecular, vec3(1.2));'} }`);
     f = f.replace('#include <opaque_fragment>', `
       ${o.rim ? `{ float r = pow(1. - clamp(dot(nonPerturbedNormal, normalize(vViewPosition)), 0., 1.), 3.); outgoingLight += (uSunCol * .9 * pow(max(dot(normalize(vWP - cameraPosition), uSun), 0.), 1.5) + uAmbTop * 1.2) * r * uRim; }` : ''}
       ${o.frost ? 'outgoingLight = mix(outgoingLight, vec3(.35, .75, 1.) * (.25 + .9 * pow(1. - clamp(dot(nonPerturbedNormal, normalize(vViewPosition)), 0., 1.), 2.)) + outgoingLight * .4, uFrost);' : ''}
