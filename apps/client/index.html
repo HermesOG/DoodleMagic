@@ -15,6 +15,14 @@
     <meta name="theme-color" content="#070a16" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <style>html,body{margin:0;height:100%;background:#070a16;overflow:hidden}canvas{display:block}</style>
+    <script>
+      // сайт обновился прямо во время загрузки: старых файлов уже нет, берём страницу заново (не больше трёх раз)
+      addEventListener('error', function (e) {
+        var t = e.target; if (!t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK') || t.rel === 'icon') return;
+        var n = 0; try { n = Number(sessionStorage.getItem('azh_re')) || 0; sessionStorage.setItem('azh_re', n + 1); } catch (x) { n = 9; }
+        if (n < 3) setTimeout(function () { location.reload(); }, 1500);
+      }, true);
+    </script>
   </head>
   <body><canvas id="c"></canvas><div id="ui"></div><script type="module" src="/src/main.ts"></script></body>
 </html>
