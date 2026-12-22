@@ -59,5 +59,5 @@ export class Azhdaha {
   }
   die() { this.set(9); this.loop?.stop(); this.loop = null; this.beam.visible = false; G.snd.play('boss_die', { p: this.e.pos, g: 1.6, far: 400 }); this.roarT = 3; }
   dying(dt: number) { const e = this.e; this.t += dt; const k = clamp(this.t / 5); this.speed = 6 * (1 - k); this.dir.lerp(v3(this.dir.x, 0.25, this.dir.z).normalize(), dt).normalize(); e.pos.y += dt * 1.6 * (1 - k); this.look(dt); for (const a of [this.head, this.tail, this.seg]) { a.dis.value = clamp((k - 0.25) / 0.75); a.glow(3); } if (Math.random() < dt * 26) { const p = this.p[(Math.random() * N) | 0]!; G.vfx.sphere(p, 0.4, rand(2, 5), 0.5, '#ffcf6b', 2.2); G.fx.emit({ n: 16, p, r: 1.4, c: '#ffe6a0', c2: '#ff8a20', k: 2, t: [P.glow, P.spark, P.star], speed: [2, 11], drag: 1.5, life: [0.5, 1.4], size: [0.1, 0.5], stretch: 0.04 }); if (Math.random() < 0.25) G.snd.play('explosion_small', { p, g: 0.8, far: 160 }); } return k < 1; }
-  dispose() { if (this.gone) return; this.gone = true; this.loop?.stop(); G.scene3().remove(this.head.root, this.tail.root, this.beam, ...this.im); }
+  dispose() { if (this.gone) return; this.gone = true; this.loop?.stop(); G.scene3().remove(this.head.root, this.tail.root, this.beam, ...this.im); this.head.free(); this.tail.free(); }
 }

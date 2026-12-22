@@ -1,10 +1,10 @@
-import { BackSide, Color, Mesh, PlaneGeometry, PMREMGenerator, Scene, ShaderMaterial, SphereGeometry, type WebGLRenderer, type Texture } from 'three';
+import { BackSide, Color, Mesh, PlaneGeometry, PMREMGenerator, Scene, ShaderMaterial, SphereGeometry, type WebGLRenderer, type WebGLRenderTarget } from 'three';
 import { FOG_GLSL, U } from './uniforms';
 import { lerp } from '../core/math';
 const C = (h: string) => new Color(h);
 /** Небо затмения. uDawn: 0 — полное затмение, 1 — рассвет. */
 export class Sky {
-  dome: Mesh; sea: Mesh; dawn = 0; private envK = { value: 0 }; private env = new Scene(); private pm: PMREMGenerator; private envTex: Texture | null = null; envKey = -1;
+  dome: Mesh; sea: Mesh; dawn = 0; private envK = { value: 0 }; private env = new Scene(); private pm: PMREMGenerator; private envRt: WebGLRenderTarget | null = null; envKey = -1;
   constructor(scene: Scene, private r: WebGLRenderer) {
     const mat = new ShaderMaterial({
       side: BackSide, depthWrite: false, uniforms: { uTime: U.uTime, uSun: U.uSun, uDawn: U.uDawn, uNoise: U.uNoise, uEnvK: this.envK },
@@ -55,6 +55,6 @@ export class Sky {
   /** обновить карту отражений, когда небо заметно изменилось */
   updateEnv(scene: Scene) {
     const k = Math.round(this.dawn * 12); if (k === this.envKey) return; this.envKey = k; const d = this.dome.clone(); this.envK.value = 1; this.env.add(d); const rt = this.pm.fromScene(this.env, 0.02, 0.1, 200); this.env.remove(d); this.envK.value = 0;
-    this.envTex?.dispose(); this.envTex = rt.texture; scene.environment = rt.texture; scene.environmentIntensity = 1;
+    this.envRt?.dispose(); /* освобождать надо весь холст: у его текстуры dispose ничего не чистит */ this.envRt = rt; scene.environment = rt.texture; scene.environmentIntensity = 1;
   }
 }
