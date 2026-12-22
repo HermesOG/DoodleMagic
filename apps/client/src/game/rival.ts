@@ -1,6 +1,6 @@
 import { Vector3 } from 'three';
 import { angDiff, clamp, pick, rand, shuffle, UP, v3 } from '../core/math'; import { P } from '../render/particles';
-import { EL, ELS, G, type El, type HitOpt, type Target } from './ctx'; import { meTarget, SPELLS, type Caster, type Slot } from './spells';
+import { EL, ELS, G, type El, type HitOpt, type Target } from './ctx'; import { meTarget, rouse, SPELLS, type Caster, type Slot } from './spells';
 /** Сила соперника. err: промах прицела, lag: реакция, duty: как плотно стреляет, wit: как охотно колдует, dodge: шанс уйти рывком. */
 export interface Skill { name: string; text: string; err: number; lag: number; dmg: number; duty: number; wit: number; dodge: number; turn: number; hp: number }
 export const LEVELS: Skill[] = [
@@ -11,7 +11,7 @@ export const LEVELS: Skill[] = [
 const NAMES = ['Улугбек', 'Фархад', 'Зухра', 'Симург', 'Рустам', 'Тахмина', 'Алпамыш', 'Гульнора', 'Искандер', 'Барчин', 'Шахзода', 'Темирхан'];
 const PFX: Record<El, string> = { fire: 'f', water: 'w', earth: 'e', air: 'a' };
 /** скорость обычного снаряда и любимая дистанция */
-const WAY: Record<El, { sp: number; far: number; err: number; duty: number }> = { fire: { sp: 46, far: 13, err: 1, duty: 1 }, water: { sp: 78, far: 12, err: 1, duty: 0.95 }, earth: { sp: 42, far: 9, err: 0.85, duty: 1 }, air: { sp: 999, far: 15, err: 2.2, duty: 0.55 } };
+const WAY: Record<El, { sp: number; far: number; err: number; duty: number }> = { fire: { sp: 46, far: 13, err: 1, duty: 1 }, water: { sp: 78, far: 12, err: 1, duty: 0.95 }, earth: { sp: 42, far: 9, err: 0.85, duty: 1 }, air: { sp: 999, far: 15, err: 1.9, duty: 0.66 } };
 /** до скольких побед дуэль: один, два, три соперника */ export const GOALS = [5, 8, 10]; export const BOT0 = 50; const H = 1.8, R = 0.4, SL: Slot[] = ['m', 'q', 'e', 'c', 'x'];
 /** Маг, за которого думает компьютер. Тело двигается по тем же правилам, что и у игрока. */
 export class Rival implements Caster {
@@ -22,6 +22,7 @@ export class Rival implements Caster {
   eye() { return v3(this.pos.x, this.pos.y + 1.62, this.pos.z); }
   dir(o = v3()) { const c = Math.cos(this.pitch); return o.set(-Math.sin(this.yaw) * c, Math.sin(this.pitch), -Math.cos(this.yaw) * c); }
   aim(max = 80) { const e = this.eye(), d = this.dir(); const w = G.level.cast(e, d, max); let k = w ? w.distance : max; for (const t of this.foes()) { const q = t.c.clone().sub(e).dot(d); if (q > 1 && q < k && e.clone().addScaledVector(d, q).distanceTo(t.c) < t.r + t.hh) k = q; } return e.addScaledVector(d, Math.max(1.5, k)); }
+  /** пробуждённые заклинания */ wake = new Map<string, number>(); ids() { return SL.map((s) => PFX[this.el] + (s === 'm' ? '1' : s)); } rouse() { return rouse(this.ids(), this.wake); }
   heal(n: number) { if (this.alive) this.hp = Math.min(this.k.hp, this.hp + n); }
   gesture(n: string) { G.remotes.gesture(this.id, n === 'castR' || n === 'castL' ? 'm' : 'q'); }
   foes() { if (this.fT !== G.time) { this.fT = G.time; const l = (this.f = [] as Target[]); if (G.player.alive && !G.player.free) l.push(meTarget()); for (const r of G.remotes.list()) if (r.alive && r.id !== this.id) l.push({ id: r.id, root: r.id, kind: 'p', c: r.pos.clone().setY(r.pos.y + 0.95), r: 0.48, hh: 0.45, mul: 1 }); } return this.f; }
@@ -91,7 +92,7 @@ export class Rival implements Caster {
   }
   private cast(s: Slot) {
     const id = PFX[this.el] + (s === 'm' ? '1' : s), S = SPELLS[id]!; this.cd[s] = S.cd * (s === 'm' ? 1 : 1.1); this.hand = -this.hand; const e = this.eye(), d = this.dir(), rt = d.clone().cross(UP).normalize(); const o = e.clone().addScaledVector(d, 0.55).addScaledVector(rt, 0.3 * this.hand).setY(e.y - 0.28); G.remotes.gesture(this.id, s);
-    if (id === 'fe' || id === 'ae') { const k = d.clone().setY(0).normalize(); if (!this.floor(k, 9) && this.ground) return; } G.spells.castBy(this, this.id, id, o, d, this.aim(), this.k.dmg); G.rivals.saw(this.id, s, e, d);
+    if (id === 'fe' || id === 'ae') { const k = d.clone().setY(0).normalize(); if (!this.floor(k, 9) && this.ground) return; } G.spells.castBy(this, this.id, id, o, d, this.aim(), this.k.dmg, this.wake.get(id) ?? 0); G.rivals.saw(this.id, s, e, d);
   }
 }
 /** Все боты комнаты. */
@@ -99,7 +100,7 @@ export class Rivals {
   list: Rival[] = [];
   /** собрать соперников: имена и стихии видны всем через список комнаты */
   make(n: number, lvl: number) { const k = LEVELS[lvl] ?? LEVELS[1]!, nm = shuffle([...NAMES]), el = shuffle([...ELS]); this.list = Array.from({ length: n }, (_, i) => new Rival(BOT0 + i, nm[i]!, el[i % 4]!, k)); return this.list.map((r) => ({ id: r.id, name: r.name, el: r.el, bot: true })); }
-  start() { for (const r of this.list) { r.alive = false; r.ult = 0; r.back = 0.05; } }
+  start() { for (const r of this.list) { r.alive = false; r.ult = 0; r.back = 0.05; r.wake.clear(); } }
   get(id: number) { return this.list.find((r) => r.id === id); }
   saw(by: number, s: Slot, o: Vector3, d: Vector3) { for (const r of this.list) r.saw(by, s, o, d); }
   clear() { this.list = []; }
