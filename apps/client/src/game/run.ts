@@ -3,8 +3,8 @@ import { clamp, damp, lerp, pick, rand, srand, TAU, v3 } from '../core/math'; im
 import { after, clearTimers, EL, G } from './ctx'; import { deal, deck, take, type Card } from './cards'; import type { En, Kind } from './enemies'; import { baseMods } from './player'; import { GOALS } from './rival';
 type Mix = Partial<Record<Kind, number>>;
 export const WAVES: { name: string; m: Mix; boss?: Kind }[] = [
-  { name: 'Первые тени', m: { ghoul: 12 } }, { name: 'Стая', m: { ghoul: 17, boom: 5 } }, { name: 'Дым без огня', m: { ghoul: 15, djinn: 5, chayan: 1 } }, { name: 'Голодная ночь', m: { ghoul: 15, boom: 4, djinn: 3, chayan: 3 } }, { name: 'Белый Див', m: { ghoul: 8 }, boss: 'white' },
-  { name: 'Красные нити', m: { ghoul: 18, djinn: 3, div: 1, shaman: 1 } }, { name: 'Пороховой рой', m: { boom: 12, ghoul: 10, div: 2, chayan: 3 } }, { name: 'Пляска джиннов', m: { djinn: 9, ghoul: 15, div: 2, shaman: 1 } }, { name: 'Последняя тьма', m: { ghoul: 20, boom: 6, djinn: 5, div: 3, chayan: 3, shaman: 1 } }, { name: 'Аждаха', m: {}, boss: 'azh' },
+  { name: 'Первые тени', m: { ghoul: 12 } }, { name: 'Стая', m: { ghoul: 17, boom: 5 } }, { name: 'Дым без огня', m: { ghoul: 15, djinn: 5, chayan: 1 } }, { name: 'Голодная ночь', m: { ghoul: 15, boom: 4, djinn: 3, chayan: 3 } }, { name: 'Белый Див', m: { ghoul: 6 }, boss: 'white' },
+  { name: 'Красные нити', m: { ghoul: 18, djinn: 4, div: 2, shaman: 1 } }, { name: 'Пороховой рой', m: { boom: 12, ghoul: 10, div: 2, chayan: 3 } }, { name: 'Пляска джиннов', m: { djinn: 9, ghoul: 16, div: 2, shaman: 2 } }, { name: 'Последняя тьма', m: { ghoul: 22, boom: 6, djinn: 5, div: 4, chayan: 3, shaman: 1 } }, { name: 'Аждаха', m: {}, boss: 'azh' },
 ];
 export type Phase = 'menu' | 'wave' | 'break' | 'over' | 'win' | 'pvp' | 'pvpend';
 /** Забег: волны, дары, искры солнца, рассвет, победа и поражение. */
