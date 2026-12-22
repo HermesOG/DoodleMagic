@@ -8,7 +8,10 @@ import { P } from '../render/particles';
 export const baseMods = () => ({ dmg: 1, cdr: 1, spd: 1, hp: 100, crit: 0.08, critMul: 1.8, area: 1, proj: 0, burn: 1, chain: 0, freeze: 1, knock: 1, ult: 1, orb: 1, armor: 1, jumps: 1, dashes: 1, dashNova: 0, killBoom: 0, rage: 0, vamp: 0, magnet: 1, thorns: 0, echo: 0, brand: 0, second: 0, regen: 0, shieldWave: 0, rate: 1, luck: 0 });
 export type Mods = ReturnType<typeof baseMods>;
 const H = 1.8, R = 0.4, EYE = 1.62, GRAV = 25;
+/** сложность: во сколько раз бьют именно этого игрока, у каждого в комнате своя */
+export const EASE = [{ name: 'легко', k: 0.6 }, { name: 'обычно', k: 1 }, { name: 'тяжело', k: 1.4 }];
 export class Player implements Caster {
+  ease = 1;
   pos = new Vector3(0, 0, 9); vel = new Vector3(); yaw = 0; pitch = 0; hp = 100; shield = 0; ult = 0; alive = true; el: El = 'fire'; mods = baseMods(); slots: Record<Slot, string> = { m: 'f1', q: 'fq', e: 'fe', c: 'fc', x: 'fx' };
   cd: Record<Slot, number> = { m: 0, q: 0, e: 0, c: 0, x: 0 }; cdMax: Record<Slot, number> = { m: 1, q: 1, e: 1, c: 1, x: 1 }; dashN = 1; dashCd = 0; inv = 0; stormT = 0; second = 0;
   ground = false; private air = 0; private jumps = 0; private jumpBuf = 0; private dashT = 0; private dashV = new Vector3(); private safe = new Vector3(0, 0, 9); private stepD = 0; private bob = 0; private dip = 0; private tilt = 0; fov = 0; private recoil = { p: 0, y: 0, z: 0 }; private side = 1; private handAct: Actor | null = null; private hands = new Group(); private sway = { x: 0, y: 0 }; private lastHurt = 9; private heart: { set: (g: number) => void; stop: () => void } | null = null; onLand: (() => void) | null = null; private uw = false; kills = 0; dmgDone = 0; deaths = 0; free = false; spec = 0; private fw = new Vector3();
@@ -25,7 +28,7 @@ export class Player implements Caster {
   gainUlt(n: number) { if (this.ult >= 100) return; this.ult = Math.min(100, this.ult + n * this.mods.ult); if (this.ult >= 100) { G.snd.play('ult_ready'); G.hud.ultReady(); } }
   /** урон по мне: решает мой компьютер */
   hurt(n: number, from: Vector3 | null, o: { k?: Vector3; by?: number; pierce?: boolean } = {}) {
-    if (!this.alive || (this.inv > 0 && !o.pierce) || !G.playing) return false; let d = n * this.mods.armor; if (this.shield > 0) { const s = Math.min(this.shield, d); this.shield -= s; d -= s; } this.hp -= d; this.lastHurt = 0; this.inv = Math.max(this.inv, G.mode === 'pvp' ? 0 : 0.12); G.gfx.hurt = Math.min(1, G.gfx.hurt + 0.25 + n / 45); G.gfx.aberr = 1.2; G.vfx.shake(clamp(0.18 + n / 70)); G.snd.play('hurt', { g: clamp(0.5 + n / 50, 0.5, 1.2) }); if (from) G.hud.hurtFrom(from); if (o.k) { this.vel.addScaledVector(o.k, 1); this.ground = false; } if (this.mods.thorns) G.spells.thorns(this.mods.thorns);
+    if (!this.alive || (this.inv > 0 && !o.pierce) || !G.playing) return false; let d = n * this.mods.armor * (G.mode === 'pvp' ? 1 : EASE[this.ease]!.k); if (this.shield > 0) { const s = Math.min(this.shield, d); this.shield -= s; d -= s; } this.hp -= d; this.lastHurt = 0; this.inv = Math.max(this.inv, G.mode === 'pvp' ? 0 : 0.12); G.gfx.hurt = Math.min(1, G.gfx.hurt + 0.25 + n / 45); G.gfx.aberr = 1.2; G.vfx.shake(clamp(0.18 + n / 70)); G.snd.play('hurt', { g: clamp(0.5 + n / 50, 0.5, 1.2) }); if (from) G.hud.hurtFrom(from); if (o.k) { this.vel.addScaledVector(o.k, 1); this.ground = false; } if (this.mods.thorns) G.spells.thorns(this.mods.thorns);
     if (this.hp <= 0) { if (this.mods.second > 0) { this.mods.second--; this.hp = this.mods.hp * 0.5; this.inv = 2.5; G.spells.phoenix(); return true; } this.hp = 0; this.die(o.by ?? -1); } return true;
   }
   die(by: number) { this.alive = false; this.deaths++; G.snd.play('death'); G.gfx.gray = 0.85; G.net.died(by); G.run.onDeath(by); }

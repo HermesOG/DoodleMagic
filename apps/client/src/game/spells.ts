@@ -102,6 +102,7 @@ export const evo = new Map<string, number>();
 export const spellName = (id: string) => EVO[id]?.[(evo.get(id) ?? 0) - 1]?.name ?? SPELLS[id]?.name ?? '';
 /** молния находит цель сама, поэтому бьёт слабее прочих, а по магам ещё слабее */
 const zapDmg = () => (G.mode === 'pvp' ? 7.6 : 9.4);
+const TAME: Record<string, number> = { fq1: 0.75, fc1: 0.65, ee1: 0.65, aq2: 0.6 };
 /** разбудить случайное спящее заклинание из списка, вернуть его новое имя */
 export function rouse(ids: string[], m: Map<string, number>) { const l = ids.filter((id) => EVO[id] && !m.has(id)); if (!l.length) return ''; const id = pick(l), v = (Math.random() * EVO[id]!.length) | 0; m.set(id, v + 1); return EVO[id]![v]!.name; }
 const run = (c: Cast) => (EVO[c.id]?.[c.v - 1] ?? SPELLS[c.id])?.f(c);
@@ -178,10 +179,12 @@ export const EVO: Record<string, Evo[]> = {
 export class Spells {
   private o: Obj[] = []; blinkT = -9; add(o: Obj) { this.o.push(o); }
   aim(max = 80) { const e = G.gfx.camera.position.clone(), d = G.player.dir(); const w = G.level.cast(e, d, max); let k = w ? w.distance : max; for (const t of G.enemies.targets) { const q = t.c.clone().sub(e).dot(d); if (q > 1 && q < k && tDist(t, e.clone().addScaledVector(d, q)) < 0.15) k = q; } return e.addScaledVector(d, Math.max(1.5, k)); }
+  /** в бою магов пробуждение бьёт сдержаннее, самые сильные ещё слабее */
+  tame(id: string, v: number) { return G.mode === 'pvp' && v ? TAME[id + v] ?? 0.9 : 1; }
   power() { const m = G.player.mods; return m.dmg * (1 + m.rage * (1 - G.player.hp / m.hp)); }
-  cast(id: string, palm: Vector3) { const s = SPELLS[id]!; const e = G.gfx.camera.position.clone(); const c: Cast = { id, el: s.el, own: true, me: true, w: G.player, pid: G.net.me, o: palm.clone(), e, d: G.player.dir(), p: this.aim(), a: G.player.mods.area, n: G.player.mods.proj, m: this.power(), v: evo.get(id) ?? 0 }; G.net.cast(c); run(c); const k = EL[s.el]; if (s.slot !== 'm') { G.vfx.light(palm.clone().addScaledVector(c.d, 1.4), k.c, 16, 0.25, 8); G.fx.emit({ n: 10, p: palm, r: 0.06, c: k.c, k: 1.6, t: P.glow, speed: [0.5, 2.5], life: [0.15, 0.35], size: [0.03, 0.09], drag: 5 }); } else if (id !== 'a1' || Math.random() < 0.3) G.vfx.light(palm.clone().addScaledVector(c.d, 1.2), k.c, 4, 0.12, 6); }
+  cast(id: string, palm: Vector3) { const s = SPELLS[id]!; const e = G.gfx.camera.position.clone(); const c: Cast = { id, el: s.el, own: true, me: true, w: G.player, pid: G.net.me, o: palm.clone(), e, d: G.player.dir(), p: this.aim(), a: G.player.mods.area, n: G.player.mods.proj, m: this.power() * this.tame(id, evo.get(id) ?? 0), v: evo.get(id) ?? 0 }; G.net.cast(c); run(c); const k = EL[s.el]; if (s.slot !== 'm') { G.vfx.light(palm.clone().addScaledVector(c.d, 1.4), k.c, 16, 0.25, 8); G.fx.emit({ n: 10, p: palm, r: 0.06, c: k.c, k: 1.6, t: P.glow, speed: [0.5, 2.5], life: [0.15, 0.35], size: [0.03, 0.09], drag: 5 }); } else if (id !== 'a1' || Math.random() < 0.3) G.vfx.light(palm.clone().addScaledVector(c.d, 1.2), k.c, 4, 0.12, 6); }
   /** заклинание мага-бота: считает хозяин комнаты */
-  castBy(w: Caster, pid: number, id: string, o: Vector3, d: Vector3, p: Vector3, m: number, v = 0) { const s = SPELLS[id]!; const c: Cast = { id, el: s.el, own: true, me: false, w, pid, o: o.clone(), e: w.eye(), d: d.clone(), p: p.clone(), a: 1, n: 0, m, v }; G.net.cast(c); run(c); }
+  castBy(w: Caster, pid: number, id: string, o: Vector3, d: Vector3, p: Vector3, m: number, v = 0) { const s = SPELLS[id]!; const c: Cast = { id, el: s.el, own: true, me: false, w, pid, o: o.clone(), e: w.eye(), d: d.clone(), p: p.clone(), a: 1, n: 0, m: m * this.tame(id, v), v }; G.net.cast(c); run(c); }
   /** заклинание друга: только вид */
   remote(c: Omit<Cast, 'me' | 'w'>) { run({ ...c, own: false, me: false, w: G.player }); }
   net(c: Cast, k: string, p: Vector3, r: number, a?: Vector3) { G.net.fx(c.pid, k, p, r, a); }
