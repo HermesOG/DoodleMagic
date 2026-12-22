@@ -11,7 +11,7 @@ const H = 1.8, R = 0.4, EYE = 1.62, GRAV = 25;
 /** сложность: во сколько раз бьют именно этого игрока, у каждого в комнате своя */
 export const EASE = [{ name: 'легко', k: 0.6 }, { name: 'обычно', k: 1 }, { name: 'тяжело', k: 1.4 }];
 export class Player implements Caster {
-  ease = 1;
+  ease = 1; /** автоатака: маг бьёт сам, когда враг у прицела */ auto = false; private autoT = 0; private autoOn = false;
   pos = new Vector3(0, 0, 9); vel = new Vector3(); yaw = 0; pitch = 0; hp = 100; shield = 0; ult = 0; alive = true; el: El = 'fire'; mods = baseMods(); slots: Record<Slot, string> = { m: 'f1', q: 'fq', e: 'fe', c: 'fc', x: 'fx' };
   cd: Record<Slot, number> = { m: 0, q: 0, e: 0, c: 0, x: 0 }; cdMax: Record<Slot, number> = { m: 1, q: 1, e: 1, c: 1, x: 1 }; dashN = 1; dashCd = 0; inv = 0; stormT = 0; second = 0;
   ground = false; private air = 0; private jumps = 0; private jumpBuf = 0; private dashT = 0; private dashV = new Vector3(); private safe = new Vector3(0, 0, 9); private stepD = 0; private bob = 0; private dip = 0; private tilt = 0; fov = 0; private recoil = { p: 0, y: 0, z: 0 }; private side = 1; private handAct: Actor | null = null; private hands = new Group(); private sway = { x: 0, y: 0 }; private lastHurt = 9; private heart: { set: (g: number) => void; stop: () => void } | null = null; onLand: (() => void) | null = null; private uw = false; kills = 0; dmgDone = 0; deaths = 0; free = false; spec = 0; private fw = new Vector3();
@@ -51,7 +51,9 @@ export class Player implements Caster {
     if (this.pos.y < -16) this.fell();
     // --- колдовство
     for (const k of ['m', 'q', 'e', 'c', 'x'] as Slot[]) this.cd[k] = Math.max(0, this.cd[k] - dt); this.stormT -= dt; if (this.sunT > 0) { this.sunT -= dt; if (Math.random() < dt * 20) G.fx.emit({ p: Math.random() < 0.5 ? this.palmR : this.palmL, r: 0.05, c: '#ffe2a0', c2: '#ff9a20', k: 2, t: P.spark, size: [0.02, 0.06], life: [0.2, 0.5], v: this.vel.clone().add(this.fw.set(0, 0.5, 0)), speed: [0, 0.3] }); if (this.sunT <= 0) { this.sunT = 0; M.dmg /= 1.4; } } if (M.regen && this.lastHurt > 4 && this.alive) this.heal(M.regen * dt, true);
-    if (ctl) { if (I.is('M0')) this.tryCast('m'); if (I.pressed('KeyQ', 'M2')) this.tryCast('q'); if (I.pressed('KeyE')) this.tryCast('e'); if (I.pressed('KeyC')) this.tryCast('c'); if (I.pressed('KeyX', 'KeyF') ) this.tryCast('x'); }
+    if (ctl && I.pressed('KeyR')) { this.auto = !this.auto; try { localStorage.setItem('azh_auto', this.auto ? '1' : '0'); } catch { /* хранилище закрыто */ } G.hud.slots(); G.hud.toast(this.auto ? 'Автоатака включена: маг бьёт сам, когда враг у прицела' : 'Автоатака выключена'); }
+    if (this.auto && (this.autoT -= dt) <= 0) { this.autoT = 0.06; this.autoOn = ctl && G.spells.near(); }
+    if (ctl) { if (I.is('M0') || (this.auto && this.autoOn)) this.tryCast('m'); if (I.pressed('KeyQ', 'M2')) this.tryCast('q'); if (I.pressed('KeyE')) this.tryCast('e'); if (I.pressed('KeyC')) this.tryCast('c'); if (I.pressed('KeyX', 'KeyF') ) this.tryCast('x'); }
     this.camera(dt); const low = this.alive && this.hp < M.hp * 0.3; G.gfx.low = damp(G.gfx.low, low ? 1 : 0, 4, dt); if (low && !this.heart) this.heart = G.snd.loop('low_hp_loop', 0.8); if (!low && this.heart) { this.heart.stop(); this.heart = null; }
   }
   tryCast(k: Slot) {
