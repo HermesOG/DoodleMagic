@@ -2,7 +2,7 @@ import { AnimationClip, AnimationMixer, Color, Group, LoopOnce, Mesh, MeshStanda
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js'; import { loadGlb } from '../core/glb';
 import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
 import { patch } from '../render/uniforms';
-export const MODELS = ['ghoul', 'djinn', 'div', 'azhdaha_head', 'azhdaha_seg', 'azhdaha_tail', 'mage', 'hands'] as const;
+export const MODELS = ['ghoul', 'djinn', 'div', 'azhdaha_head', 'azhdaha_seg', 'azhdaha_tail', 'mage', 'hands', 'scorpion'] as const;
 export type ModelId = (typeof MODELS)[number];
 export interface Skin { [mat: string]: { color?: string; emissive?: string; ei?: number; rough?: number; metal?: number } }
 const RED = '#ff1230';
