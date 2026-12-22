@@ -1,5 +1,5 @@
 import { pick, shuffle } from '../core/math';
-import { EL, ELS, G, type El } from './ctx'; import type { Mods, Player } from './player'; import { SPELLS } from './spells';
+import { EL, ELS, G, type El } from './ctx'; import type { Mods, Player } from './player'; import { EVO, evo, SPELLS, type Slot } from './spells';
 export interface Card { id: string; name: string; text: string; rar: 0 | 1 | 2; icon: string; max: number; el?: El; f: (m: Mods, p: Player) => void; when?: (p: Player) => boolean }
 const C = (id: string, name: string, text: string, rar: 0 | 1 | 2, icon: string, max: number, f: Card['f'], x: Partial<Card> = {}): Card => ({ id, name, text, rar, icon, max, f, ...x });
 /** Дары. rar: 0 обычный, 1 редкий, 2 великий */
@@ -33,10 +33,15 @@ export const CARDS: Card[] = [
   C('achain', 'Ветвистая молния', 'Молния скачет ещё по двум врагам', 0, 'bolt', 3, (m) => { m.chain += 2; }, { el: 'air' }),
 ];
 const count = new Map<string, number>();
-export const deck = { count, reset() { count.clear(); } };
+export const deck = { count, reset() { count.clear(); evo.clear(); } };
 function swap(p: Player): Card | null { const s = pick(['q', 'e', 'c'] as const); const o = pick(ELS.filter((e) => e !== p.el)); const id = { fire: 'f', water: 'w', earth: 'e', air: 'a' }[o] + s; if (Object.values(p.slots).includes(id)) return null; const S = SPELLS[id]!; return C('swap_' + id, 'Дар: ' + S.name, `Клавиша ${s.toUpperCase()} теперь из стихии «${EL[o].name}». ${S.desc}`, 2, 'swap', 1, (_m, pl) => { pl.slots[s] = id; pl.cd[s] = 0; G.hud.slots(); }, { el: o }); }
+const KEY: Record<Slot, string> = { m: 'ЛКМ', q: 'Q', e: 'E', c: 'C', x: 'X' };
+/** после каких волн раздают пробуждения */
+export const wakes = (wave: number) => wave === 2 || wave === 4 || wave === 7 || (wave > 10 && wave % 3 === 0);
+/** пробуждения для трёх разных клавиш, которые ещё спят */
+function wake(p: Player): Card[] { return shuffle((Object.keys(KEY) as Slot[]).filter((k) => EVO[p.slots[k]] && !evo.has(p.slots[k]))).slice(0, 3).map((k) => { const id = p.slots[k], l = EVO[id]!, v = (Math.random() * l.length) | 0, x = l[v]!; return C(`evo_${id}_${v + 1}`, 'Пробуждение: ' + x.name, `${KEY[k]}, «${SPELLS[id]!.name}». ${x.desc}`, 2, id, 1, (_m, pl) => { evo.set(id, v + 1); pl.cd[k] = 0; G.hud.slots(); }, { el: SPELLS[id]!.el }); }); }
 export function deal(p: Player, wave: number): Card[] {
-  const ok = CARDS.filter((c) => (count.get(c.id) ?? 0) < c.max && (!c.el || c.el === p.el)); const out: Card[] = []; const w = [1, 0.62 + wave * 0.03, 0.3 + wave * 0.03]; if (wave >= 2 && Math.random() < 0.4) { const s = swap(p); if (s) out.push(s); }
+  const ok = CARDS.filter((c) => (count.get(c.id) ?? 0) < c.max && (!c.el || c.el === p.el)); const out = wakes(wave) ? wake(p) : []; const w = [1, 0.62 + wave * 0.03, 0.3 + wave * 0.03]; if (out.length < 3 && wave >= 2 && Math.random() < 0.4) { const s = swap(p); if (s) out.push(s); }
   while (out.length < 3 && ok.length) { let sum = 0; for (const c of ok) sum += w[c.rar]!; let r = Math.random() * sum; let i = 0; for (; i < ok.length - 1; i++) { r -= w[ok[i]!.rar]!; if (r <= 0) break; } out.push(ok.splice(i, 1)[0]!); } return shuffle(out);
 }
 export function take(c: Card, p: Player) { count.set(c.id, (count.get(c.id) ?? 0) + 1); c.f(p.mods, p); }
