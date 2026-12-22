@@ -1,14 +1,14 @@
 import { Group, Mesh, Object3D, Vector3 } from 'three';
 import { clamp, damp, lerp, rand, srand, UP } from '../core/math';
-import { after, EL, G, type El } from './ctx';
+import { after, EL, G, type El, type HitOpt, type Target } from './ctx';
 import type { Actor } from './models';
-import { SPELLS, type Slot } from './spells';
+import { SPELLS, type Caster, type Slot } from './spells';
 import { P } from '../render/particles';
 /** Всё, что меняют дары. */
 export const baseMods = () => ({ dmg: 1, cdr: 1, spd: 1, hp: 100, crit: 0.08, critMul: 1.8, area: 1, proj: 0, burn: 1, chain: 0, freeze: 1, knock: 1, ult: 1, orb: 1, armor: 1, jumps: 1, dashes: 1, dashNova: 0, killBoom: 0, rage: 0, vamp: 0, magnet: 1, thorns: 0, echo: 0, brand: 0, second: 0, regen: 0, shieldWave: 0, rate: 1, luck: 0 });
 export type Mods = ReturnType<typeof baseMods>;
 const H = 1.8, R = 0.4, EYE = 1.62, GRAV = 25;
-export class Player {
+export class Player implements Caster {
   pos = new Vector3(0, 0, 9); vel = new Vector3(); yaw = 0; pitch = 0; hp = 100; shield = 0; ult = 0; alive = true; el: El = 'fire'; mods = baseMods(); slots: Record<Slot, string> = { m: 'f1', q: 'fq', e: 'fe', c: 'fc', x: 'fx' };
   cd: Record<Slot, number> = { m: 0, q: 0, e: 0, c: 0, x: 0 }; cdMax: Record<Slot, number> = { m: 1, q: 1, e: 1, c: 1, x: 1 }; dashN = 1; dashCd = 0; inv = 0; stormT = 0; second = 0;
   ground = false; private air = 0; private jumps = 0; private jumpBuf = 0; private dashT = 0; private dashV = new Vector3(); private safe = new Vector3(0, 0, 9); private stepD = 0; private bob = 0; private dip = 0; private tilt = 0; fov = 0; private recoil = { p: 0, y: 0, z: 0 }; private side = 1; private handAct: Actor | null = null; private hands = new Group(); private sway = { x: 0, y: 0 }; private lastHurt = 9; private heart: { set: (g: number) => void; stop: () => void } | null = null; onLand: (() => void) | null = null; private uw = false; kills = 0; dmgDone = 0; deaths = 0; free = false; spec = 0; private fw = new Vector3();
@@ -17,6 +17,7 @@ export class Player {
   buildHands() { const a = G.models.make('hands', { glow: { color: '#100a06', emissive: EL[this.el].c, ei: 2.2 } }, { rim: 0.35, shadow: false }); this.handAct = a; this.hands.add(a.root); a.root.traverse((o: Object3D) => { if (o instanceof Mesh) { o.renderOrder = 5; o.receiveShadow = false; const g = () => G.gfx.renderer.getContext(); o.onBeforeRender = () => g().depthRange(0, 0.02); o.onAfterRender = () => g().depthRange(0, 1); } }); G.scene3().add(this.hands); this.tintHands(); a.play('idle'); a.mixer.addEventListener('finished', () => a.play('idle', { fade: 0.2 })); }
   private tintHands() { const c = EL[this.el]; for (const m of this.handAct?.mats ?? []) { if (m.name === 'glow') m.emissive.set(c.c); if (m.name === 'robe') m.color.set(c.c2).lerp(m.color.clone().set(c.dark), 0.35); if (m.name === 'skin') m.color.set('#c98f6a'); } }
   gesture(n: string, rate = 1) { this.handAct?.play(n, { once: true, fade: 0.04, rate }); }
+  aim(max = 80) { return G.spells.aim(max); } foes() { return G.enemies.targets; } strike(t: Target, o: HitOpt) { G.enemies.hit(t, o); }
   eye(o = new Vector3()) { return o.copy(this.pos).setY(this.pos.y + EYE); }
   dir(o = new Vector3()) { const c = Math.cos(this.pitch); return o.set(-Math.sin(this.yaw) * c, Math.sin(this.pitch), -Math.cos(this.yaw) * c); }
   reset(p: Vector3, full = true) { this.pos.copy(p); this.vel.set(0, 0, 0); this.safe.copy(p); this.alive = true; if (full) { this.hp = this.mods.hp; this.shield = 0; } this.dashT = 0; this.inv = 1.5; this.slow = this.burnS = 0; this.yaw = Math.atan2(p.x, p.z + 0.001) * 0; }

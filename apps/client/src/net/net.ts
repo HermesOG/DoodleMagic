@@ -32,8 +32,8 @@ export class Net {
   atk(a: Atk) { if (this.host) this.all(['a', a]); }
   run(e: unknown[]) { this.spread(['r', e]); }
   start() { this.all(['go', this.mode]); }
-  cast(c: Cast) { if (this.online && c.id !== 'a1') this.spread(['c', this.me, c.id, a3(c.o), a3(c.e), a3(c.d), a3(c.p), r2(c.a), c.n]); }
-  fx(k: string, p: Vector3, r: number, a?: Vector3) { if (this.online) this.spread(['x', this.me, k, a3(p), r2(r), a ? a3(a) : 0]); }
+  cast(c: Cast) { if (this.online && c.id !== 'a1') this.spread(['c', c.pid, c.id, a3(c.o), a3(c.e), a3(c.d), a3(c.p), r2(c.a), c.n]); }
+  fx(pid: number, k: string, p: Vector3, r: number, a?: Vector3) { if (this.online) this.spread(['x', pid, k, a3(p), r2(r), a ? a3(a) : 0]); }
   died(by: number) { if (G.mode === 'pvp') { if (this.host) G.run.frag(by, this.me); else this.toHost(['fr', by]); } }
   pvpHit(to: number, o: HitOpt) { const m = G.player.mods; let d = o.dmg * 0.5; const crit = !o.dot && Math.random() < m.crit; if (crit) d *= m.critMul; d = Math.max(1, Math.round(d)); const r = G.remotes.get(to); if (!r) return; G.vfx.number(r.pos.clone().add(v3(srand(0.4), rand(1.6, 2.1), srand(0.4))), d + (crit ? '!' : ''), crit ? '#ffe27a' : '#fff4e0', crit ? 1.3 : 1); G.hud.hit(crit, false); G.snd.play(crit ? 'crit' : 'hit', { g: 0.6, gap: 0.04 }); r.flash = 0.8; G.player.gainUlt(d * 0.12); if (m.vamp) G.player.heal(d * m.vamp, true); const k = o.k ? a3(o.k.clone().multiplyScalar(m.knock * 0.75)) : 0; const msg: Msg = ['p', to, this.me, d, k, (o.up ?? 0) * 0.75, o.burn ?? 0, (o.chill ?? 0) + (o.freeze ?? 0) * 3 + (o.stun ?? 0) * 2]; if (this.host) this.cons.get(to)?.send(msg); else this.toHost(msg); }
   private struck(m: Msg) { const [, , by, d, k, up, burn, chill] = m as [string, number, number, number, number[] | 0, number, number, number]; const r = G.remotes.get(by); const kv = k ? V(k) : v3(); if (up) kv.y = Math.max(kv.y, up); const p = G.player; p.lastBy = by; p.lastByT = G.time; p.hurt(d, r?.pos ?? null, { k: kv, by }); if (burn) p.burnS = Math.max(p.burnS, Math.min(burn, 3)); if (chill) p.slow = clamp(p.slow + chill * 0.12, 0, 0.65); }
