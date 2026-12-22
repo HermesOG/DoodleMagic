@@ -78,7 +78,7 @@ def sato(notes, spb, d, seed=1, bright=1.0, players=1, vib=.011, glide=.045):
         g = np.clip(lev*2.2, 0, 1)**.8
         y = y*g
         y = .55*thru(y, 'sato')+.45*formants(y, [480, 950, 1750, 3100], [160, 260, 420, 700], [0, 0, -2, -4])
-        y = shelf(y, 2200, 3+5*bright); y += .012*bright*hp(noise(len(f), r, -1, 1500, 11000), 2500)*g*(.5+.5*np.sign(np.sin(phase(f))))*(.5+lev)
+        y = shelf(y, 2200, 1+5*bright); y += .012*bright*hp(noise(len(f), r, -1, 1500, 11000), 2500)*g*(.5+.5*np.sign(np.sin(phase(f))))*(.5+lev)
         out += y*(1 if p == 0 else .75)
     return out*1.6
 

@@ -58,7 +58,7 @@ if __name__ == '__main__':
     names = sys.argv[1:] or list(S.REG)
     os.makedirs(OUT, exist_ok=True); os.makedirs(os.path.dirname(META), exist_ok=True)
     meta = json.load(open(META)) if os.path.exists(META) else {}
-    with ProcessPoolExecutor(3) as ex:
+    with ProcessPoolExecutor(1) as ex:
         for nme, d in ex.map(one, names): meta[nme] = d; print(f"{nme:16s} {d['dur']:6.2f}s pk {d['peak']:6.2f} lvl {d['lvl']:6.1f} gain {d['gain']:.2f} on {d['onset_ms']:6.1f} pkat {d['peak_ms']:7.1f} {d['kb']:6.1f}KB {d['t']}s")
     json.dump(meta, open(META, 'w'), indent=1); print('total KB', sum(v['kb'] for v in meta.values()), 'count', len(meta))
     import manifest; manifest.write()

@@ -171,9 +171,9 @@ def _bowed(per, vb, press, nz, n, beta):
         p = i-D; k = int(np.floor(p)); fr = p-k
         return buf[k%M]*(1-fr)+buf[(k+1)%M]*fr
     for i in range(n):
-        D = per[i]-0.74
+        D = per[i]-1.67
         bo = rd(br, i, max(1.01, D*beta)); no = rd(nk, i, max(1.01, D*(1-beta)))
-        s = 0.52*0.95*bo+0.48*s
+        s = 0.35*0.95*bo+0.65*s
         br_r = -s; nu_r = -no
         dv = vb[i]*(1+nz[i])-(br_r+nu_r)
         t = abs(dv*(5-4*press[i]))+0.75; t = t**-4.0

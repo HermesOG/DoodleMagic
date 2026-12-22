@@ -5,7 +5,7 @@ import { patch } from '../render/uniforms';
 export const MODELS = ['ghoul', 'djinn', 'div', 'azhdaha_head', 'azhdaha_seg', 'azhdaha_tail', 'mage', 'hands'] as const;
 export type ModelId = (typeof MODELS)[number];
 export interface Skin { [mat: string]: { color?: string; emissive?: string; ei?: number; rough?: number; metal?: number } }
-const RED = '#ff3355';
+const RED = '#ff1230';
 const BASE: Skin = { body: { color: '#2a2530', rough: 0.55 }, glow: { color: '#180006', emissive: RED, ei: 4.5 }, trim: { color: '#d8a044', metal: 0.8, rough: 0.35 }, horn: { color: '#5a4a44', rough: 0.45 }, scale: { color: '#2b2a3c', rough: 0.38, metal: 0.25 }, belly: { color: '#6e5a56', rough: 0.5 }, fin: { color: '#5c1730', rough: 0.5 }, smoke: { color: '#241d33', rough: 0.9 }, cloth: { color: '#6d2a30', rough: 0.85 } };
 export interface Actor { root: Group; mixer: AnimationMixer; acts: Record<string, AnimationAction>; dis: IUniform<number>; flash: IUniform<number>; frost: IUniform<number>; mats: MeshStandardMaterial[]; bones: Record<string, Object3D>; cur: string; play(n: string, o?: { fade?: number; once?: boolean; rate?: number }): void; glow(k: number): void; }
 /** Загрузка моделей; если файла нет — простая замена, игра не ломается. */

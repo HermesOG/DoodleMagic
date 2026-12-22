@@ -24,7 +24,7 @@ export class Gfx {
     vec3 aces(vec3 x){ x *= .72; return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
     void main(){ vec2 q = v-.5; float r2 = dot(q,q); vec2 of = q*r2*ab*.06; vec3 c;
       if(ab>.01){ c = vec3(texture(t,v+of).r, texture(t,v).g, texture(t,v-of).b); } else c = texture(t,v).rgb;
-      vec2 rp = 4./res; vec3 ryc = texture(ry,v).rgb*.28; ryc += (texture(ry,v+rp).rgb+texture(ry,v-rp).rgb+texture(ry,v+vec2(rp.x,-rp.y)).rgb+texture(ry,v+vec2(-rp.x,rp.y)).rgb)*.18; c += texture(bl,v).rgb*.42 + ryc*.42; c *= 1.-dim*.55; 
+      vec2 rp = 4./res; vec3 ryc = texture(ry,v).rgb*.28; ryc += (texture(ry,v+rp).rgb+texture(ry,v-rp).rgb+texture(ry,v+vec2(rp.x,-rp.y)).rgb+texture(ry,v+vec2(-rp.x,rp.y)).rgb)*.18; c += texture(bl,v).rgb*mix(.42,.26,dawn) + ryc*mix(.42,.13,dawn); c *= 1.-dim*.55; 
       c = mix(c, vec3(dot(c,vec3(.25,.6,.15))), gray);
       c += fc*flash*(.35+r2*1.6);
       float l0 = dot(c, vec3(.2126,.7152,.0722)); c *= mix(vec3(.90,.98,1.12), vec3(1.05,1.,.94), smoothstep(.0,.55,l0));

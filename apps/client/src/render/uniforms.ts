@@ -24,7 +24,7 @@ uniform vec3 uFogA, uFogB, uSun;
 vec3 worldFog(vec3 col, vec3 wp, vec3 eye){
   vec3 d = wp - eye; float L = length(d); vec3 r = d / max(L, .001);
   float h = max(0., -min(wp.y, eye.y)) * .02 + 1.; 
-  float f = 1. - exp(-L * .0052 * h - max(0., -wp.y - 6.) * .02 * smoothstep(20., 90., L));
+  float f = 1. - exp(-L * .0046 * h - max(0., -wp.y - 6.) * .02 * smoothstep(20., 90., L));
   float s = pow(max(dot(r, uSun), 0.), 5.);
   return mix(col, mix(uFogA, uFogB, s), clamp(f, 0., 1.));
 }`;
@@ -68,8 +68,8 @@ export function patch<T extends Material>(m: T, o: PatchOpts = {}): T {
         : 'vec3 ind = amb;'}
         reflectedLight.indirectDiffuse = ind * diffuseColor.rgb * (1. - metalnessFactor * .7); }`);
     f = f.replace('#include <opaque_fragment>', `
-      ${o.rim ? `{ float r = pow(1. - max(dot(normalize(vNormal) * (gl_FrontFacing ? 1. : -1.), normalize(vViewPosition)), 0.), 3.); outgoingLight += (uSunCol * .9 * pow(max(dot(normalize(vWP - cameraPosition), uSun), 0.), 1.5) + uAmbTop * 1.2) * r * uRim; }` : ''}
-      ${o.frost ? 'outgoingLight = mix(outgoingLight, vec3(.35, .75, 1.) * (.25 + .9 * pow(1. - max(dot(normalize(vNormal), normalize(vViewPosition)), 0.), 2.)) + outgoingLight * .4, uFrost);' : ''}
+      ${o.rim ? `{ float r = pow(1. - max(dot(nonPerturbedNormal, normalize(vViewPosition)), 0.), 3.); outgoingLight += (uSunCol * .9 * pow(max(dot(normalize(vWP - cameraPosition), uSun), 0.), 1.5) + uAmbTop * 1.2) * r * uRim; }` : ''}
+      ${o.frost ? 'outgoingLight = mix(outgoingLight, vec3(.35, .75, 1.) * (.25 + .9 * pow(1. - max(dot(nonPerturbedNormal, normalize(vViewPosition)), 0.), 2.)) + outgoingLight * .4, uFrost);' : ''}
       ${o.flash ? 'outgoingLight = mix(outgoingLight, vec3(1.6, 1.35, 1.2), uFlash);' : ''}
       ${o.dissolve ? 'if (uDis > .001) outgoingLight += vec3(4., .7, .5) * smoothstep(.10, .0, dEdge);' : ''}
       outgoingLight = min(outgoingLight, vec3(9.)); outgoingLight = worldFog(outgoingLight, vWP, cameraPosition);

@@ -29,7 +29,7 @@ s.limb([(.060, .0, 1.925), (.115, .025, 1.955), (.180, .055, 2.005)], [.020, .01
 def cut(a, b, r0, r1, k=.012, sy=True): s.cone(a, b, r0, r1, k, None, 'sub', sym=sy)
 cut((0, -.120, 1.68), (0, -.100, 1.30), .013, .009, .018, False); cut((.012, -.118, 1.572), (.13, -.075, 1.585), .010, .010); cut((.01, -.098, 1.47), (.07, -.07, 1.485), .008, .007); cut((.01, -.092, 1.40), (.065, -.065, 1.41), .008, .007); cut((.09, -.045, 1.50), (.06, -.06, 1.32), .010, .008); cut((0, .135, 1.70), (0, .095, 1.28), .016, .012, .025, False)
 def det(V): return np.clip(.95 * (V[:, 2] > 1.83) * (np.abs(V[:, 0]) < .1) + .7 * (V[:, 1] < -.24), 0, .95)
-body = s.mesh(1180, 'body', detail=det, rig=rig, kw=.014); body.facet = .4; bv = body.bvh(); P.append(body)
+body = s.mesh(1080, 'body', detail=det, rig=rig, kw=.014); body.facet = .4; bv = body.bvh(); P.append(body)
 def add(p, b=None, mirror=False, glow=False):
     if b: p.bind(b)
     if glow: glowp(p)
@@ -57,19 +57,19 @@ def gem(c, ax, r, h_, mt, b, n=6, sq=1.4, up_=(0, 0, 1)):
     F = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(2) for i in range(n)] + [tuple(2 * n + i for i in range(n))]; add(fixwind(Part(V, F, mt, sharp=20)), b, glow=mt == 'glow')
 h = bv.ray_cast(Vector((0, -.4, 1.985)), Vector((0, 1, 0)), 1); gem(np.array(h[0]) + A(0, -.006, .002), (0, -1, .3), .012, .010, 'glow', 'head')
 # ornate collar: draped gold plate over shoulders + hanging leaf plates
-NCc = 24
+NCc = 18
 def drape(a, r, o, fr=1.):
     x, y = math.sin(a) * r * 1.12, .018 - math.cos(a) * r * .80; h = bv.ray_cast(Vector((x, y, 1.80)), Vector((0, 0, -1)), .6)
     zt = h[0][2] if h[0] is not None else 1.60; zt = max(zt, 1.735 - 1.25 * max(0, r - .075)); return A(x, y, zt + o)
-RG = [(.064, .008), (.071, .036), (.088, .022), (.120, .023), (.150, .026), (.160, .036), (.174, .022), (.172, .004)]; V = [drape(2 * math.pi * k / NCc, r, o) for r, o in RG for k in range(NCc)]; F = [(i * NCc + k, i * NCc + (k + 1) % NCc, (i + 1) * NCc + (k + 1) % NCc, (i + 1) * NCc + k) for i in range(len(RG) - 1) for k in range(NCc)]
+RG = [(.064, .008), (.071, .036), (.088, .022), (.120, .023), (.150, .034), (.160, .044), (.176, .030), (.172, .004)]; V = [drape(2 * math.pi * k / NCc, r, o) for r, o in RG for k in range(NCc)]; F = [(i * NCc + k, i * NCc + (k + 1) % NCc, (i + 1) * NCc + (k + 1) % NCc, (i + 1) * NCc + k) for i in range(len(RG) - 1) for k in range(NCc)]
 co = Part(V, F, 'trim', sharp=35); q = co.V[list(F[NCc * 2])]; 
 if np.cross(q[1] - q[0], q[2] - q[0])[2] < 0: co.F = [f[::-1] for f in F]
 add(co, 'chest')
 for k in range(12):
     a = 2 * math.pi * (k + .0) / 12; b = drape(a, .172, .010); out = unit(A(math.sin(a), -math.cos(a) * .8, 0)); L = .115 if k == 0 else (.085 if k in (1, 11) else .062); d = unit(out * .42 + A(0, 0, -1)); h = bv.find_nearest(Vector(b + d * L)); 
     p = shard(b, d, L, .025, .009, 'trim', up=np.cross(d, out), belly=.45); add(p, 'chest')
-for k in range(12):      # raised petals on the plate, fanning out from the neck
-    a = 2 * math.pi * (k + .5) / 12; b0 = drape(a, .080, .036); b1 = drape(a, .160, .040); add(shard(b0, b1 - b0, float(np.linalg.norm(b1 - b0)), .026, .009, 'trim', up=A(math.cos(a), math.sin(a), 0), belly=.55), 'chest')
+for k in range(10):      # raised petals on the plate, fanning out from the neck
+    a = 2 * math.pi * (k + .5) / 10; b0 = drape(a, .080, .036); b1 = drape(a, .160, .040); add(shard(b0, b1 - b0, float(np.linalg.norm(b1 - b0)), .026, .009, 'trim', up=A(math.cos(a), math.sin(a), 0), belly=.55), 'chest')
 gem(drape(0, .172, .012) + A(0, -.022, -.045), (0, -1, .35), .016, .012, 'glow', 'chest', 6, 1.5)
 for k in range(6): a = 2 * math.pi * k / 6; q = drape(a, .140, .026); gem(q, (0, 0, 1), .0085, .006, 'glow', 'chest', 4, 1., up_=(math.sin(a), -math.cos(a), 0))
 # bracers: fitted sleeve + rims + fin, belt ring where flesh turns into smoke
@@ -77,7 +77,7 @@ fa = unit(A(*WR) - A(.430, -.02, 1.36)); c0 = lerp(A(.430, -.02, 1.36), A(*WR), 
 br = fitted_ring(bv, c0, fa, [(-.075, 0), (-.075, .010), (-.060, .012), (-.050, .006), (.045, .006), (.060, .012), (.060, 0)], 12, 'trim', ref=(0, 0, 1), rmax=.09, sharp=35).bind('foreL'); P += [br, br.mirrored()]
 for t, L in ((-.05, .12), (.0, .09)): q = c0 + fa * t + A(.040, .012, .012); add(shard(q, A(.35, .85, .45), L, .018, .008, 'trim', up=fa), 'foreL', True)
 add(fitted_ring(bv, (0, .012, 1.262), (0, 0, 1), [(-.022, 0), (-.018, .012), (0, .017), (.018, .012), (.022, 0)], 18, 'trim', ref=(0, 1, 0), rmax=.2, sharp=40), 'hips')
-for k in range(8): a = 2 * math.pi * k / 8; o = A(math.sin(a), -math.cos(a), 0); add(shard(A(0, .012, 1.250) + o * .092, o * .40 + A(0, 0, -1), .105 if k % 4 == 0 else .070, .020, .007, 'trim', up=np.cross(o, A(0, 0, 1)), belly=.4), 'hips')
+for k in range(6): a = 2 * math.pi * k / 6; o = A(math.sin(a), -math.cos(a), 0); add(shard(A(0, .012, 1.250) + o * .092, o * .40 + A(0, 0, -1), .105 if k % 3 == 0 else .070, .020, .007, 'trim', up=np.cross(o, A(0, 0, 1)), belly=.4), 'hips')
 # ------------------------------------------------ smoke tail: fluted, twisting, tapering; wisps coil around it
 def tailw(V):
     z = V[:, 2]; n = len(V); zz = [q[2] for q in TL]; W = {'hips': smooth(1.10, 1.26, z)}; rest = 1 - W['hips']; mid = [(zz[i] + zz[i + 1]) / 2 for i in range(4)]
@@ -92,7 +92,7 @@ for j, te in enumerate((1.0, .96, .91)):
     a0 = 2 * math.pi * j / 3 + .5; n = 14; Q = []; R_ = []
     for i in range(n):
         v = i / (n - 1); u = v * te; fl = float(smooth(.80, 1., v)); q, o, tn_ = helix(u, a0, RHO(u) + .10 * fl); Q.append(q + A(0, 0, .05 * fl ** 2)); R_.append(RSO(u) * (1 - v ** 5) * (1 - .35 * fl) + .001)
-    p = sweep(np.array(Q), np.array(R_), 8, 'smoke', up=(0, 0, 1), tip=True, cap=(False, False)); v = np.linspace(0, 1, n); p.col *= np.r_[np.repeat(lerp(.55, 1.0, v[:-1]), 8), 1][:, None]; add(p.bindf(tailw))
+    p = sweep(np.array(Q), np.array(R_), 7, 'smoke', up=(0, 0, 1), tip=True, cap=(False, False)); v = np.linspace(0, 1, n); p.col *= np.r_[np.repeat(lerp(.55, 1.0, v[:-1]), 7), 1][:, None]; add(p.bindf(tailw))
 co_ = sweep(np.array([ctr(u) for u in np.linspace(.10, .86, 11)]), np.interp(np.linspace(.10, .86, 11), [0, .12, .3, .5, .7, .86], [.03, .060, .086, .074, .046, .002]), 6, 'glow', tip=True, cap=(False, False)); add(co_.bindf(tailw), glow=True)
 for u, a, L, w in ((.16, .2, .26, .040), (.27, 2.3, .30, .046), (.38, 4.4, .30, .046), (.50, .9, .28, .040), (.61, 3.2, .24, .034), (.73, 5.2, .20, .028)):      # tongues peeling off the coils
     a1 = a - 1.45 * 2 * math.pi * u * 0; o = A(math.cos(a1), math.sin(a1), 0); tn_ = A(-math.sin(a1), math.cos(a1), 0); r = RHO(u) + RSO(u); q = ctr(u) + o * r * .80
@@ -126,8 +126,8 @@ sL = lambda d: {**{c: v for c, v in sym({c: v for c, v in d.items() if not c.sta
 rig.bake('cast', .9, action(rig, REST, DF, [(tm, sL(d)) for tm, d in [
  (.20, {'hips.loc': (0, .06, -.02), 'hips': (-4, 0, 0), 'spine': (-6, 0, 0), 'chest': (-8, 0, 0), 'head': (8, 0, 0), 'foreL.ik': (.17, -.36, 1.50), 'foreL.pole': (1, .3, -.4), 'handL.abs': (-14, 78, 16), 'fingL_1': (18, 0, 0), 'fingL_2': (22, 0, 0), **tl_(10, 8, 6, 6)}),
  (.38, {'hips.loc': (0, .12, .03), 'hips': (-9, 0, 0), 'spine': (-12, 0, 0), 'chest': (-13, 0, 0), 'neck': (4, 0, 0), 'head': (12, 0, 0), 'foreL.ik': (.115, -.17, 1.60), 'foreL.pole': (1, .4, -.3), 'handL.abs': (-34, 84, 22), 'fingL_1': (28, 0, 0), 'fingL_2': (34, 0, 0), **tl_(-6, -10, -12, -14)}),
- (.50, {'hips.loc': (0, -.16, .05), 'hips': (16, 0, 0), 'spine': (14, 0, 0), 'chest': (12, 0, 0), 'neck': (-14, 0, 0), 'head': (-18, 0, 0), 'foreL.ik': (.17, -.86, 1.62), 'foreL.pole': (1, .1, -.4), 'handL.abs': (-74, 10, 0), 'fingL_1': (-24, 0, 0), 'fingL_2': (-10, 0, 0), **tl_(22, 20, 18, 16)}),
- (.60, {'hips.loc': (0, -.15, .03), 'hips': (15, 0, 0), 'spine': (13, 0, 0), 'chest': (12, 0, 0), 'neck': (-12, 0, 0), 'head': (-16, 0, 0), 'foreL.ik': (.24, -.82, 1.56), 'foreL.pole': (1, .1, -.4), 'handL.abs': (-66, -4, -6), 'fingL_1': (-14, 0, 0), 'fingL_2': (-6, 0, 0), **tl_(26, 26, 28, 30)}),
+ (.50, {'hips.loc': (0, -.16, .05), 'hips': (16, 0, 0), 'spine': (14, 0, 0), 'chest': (12, 0, 0), 'neck': (-14, 0, 0), 'head': (-18, 0, 0), 'foreL.ik': (.17, -1.08, 1.60), 'foreL.pole': (1, .1, -.4), 'handL.abs': (-74, 10, 0), 'fingL_1': (-24, 0, 0), 'fingL_2': (-10, 0, 0), **tl_(22, 20, 18, 16)}),
+ (.60, {'hips.loc': (0, -.15, .03), 'hips': (15, 0, 0), 'spine': (13, 0, 0), 'chest': (12, 0, 0), 'neck': (-12, 0, 0), 'head': (-16, 0, 0), 'foreL.ik': (.23, -1.00, 1.52), 'foreL.pole': (1, .1, -.4), 'handL.abs': (-66, -4, -6), 'fingL_1': (-14, 0, 0), 'fingL_2': (-6, 0, 0), **tl_(26, 26, 28, 30)}),
  (.76, {'hips.loc': (0, -.02, .0), 'hips': (4, 0, 0), 'spine': (0, 0, 0), 'chest': (-1, 0, 0), 'head': (2, 0, 0), 'foreL.ik': (.42, -.34, 1.30), 'handL.abs': (-20, 6, 0), **tl_(6, 10, 16, 20)})]], .9, {'fing': .015, 'tail': .02}, mirror=False))
 rig.bake('hit', .25, action(rig, REST, DF, [(.06, {'hips.loc': (.03, .14, .0), 'hips': (-10, 5, 6), 'spine': (-10, 0, 8), 'chest': (-16, 5, 14), 'neck': (-8, 0, 8), 'head': (-22, 10, 14), 'armL': (-14, -26, 0), 'armR': (-20, 30, 0), 'foreL': (-26, 0, 0), 'foreR': (-34, 0, 0), 'fingL_1': (-22, 0, 0), 'fingR_1': (-22, 0, 0), **tl_(-14, -12, -10, -8)}),
  (.14, {'hips.loc': (.015, .08, -.01), 'spine': (2, 0, 3), 'chest': (4, 1, 4), 'head': (6, 3, 4), **tl_(10, 12, 14, 16)})], .25, mirror=False))

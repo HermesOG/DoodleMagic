@@ -26,6 +26,6 @@ async function boot() {
   let t0 = performance.now(); const loop = (t: number) => { requestAnimationFrame(loop); const ms = t - t0; t0 = t; if (ms <= 0) return; const dt = clamp(ms / 1000, 0.0005, 0.05); step(dt); g.render(dt); g.adapt(ms); (window as never as Record<string, number>)['__f'] = ((window as never as Record<string, number>)['__f'] ?? 0) + 1; }; requestAnimationFrame(loop);
   // вкладка в фоне: бой друзей не должен замирать
   const wk = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),40)']))); let wt = performance.now(); wk.onmessage = () => { const n = performance.now(); const d = (n - wt) / 1000; wt = n; if (document.hidden && G.net.online && G.playing) step(clamp(d, 0.001, 0.05)); };
-  ld.classList.add('out'); setTimeout(() => ld.remove(), 900); (window as never as Record<string, unknown>)['G'] = G; (window as never as Record<string, unknown>)['menu'] = menu; void damp;
+  ld.classList.add('out'); setTimeout(() => ld.remove(), 900); (window as never as Record<string, unknown>)['G'] = G; (window as never as Record<string, unknown>)['menu'] = menu; if (Q.has('bot')) (window as never as Record<string, unknown>)['step'] = step; void damp;
 }
 if (Q.get('dev')) void import('./dev').then((m) => m.dev(canvas, Q.get('dev')!)); else boot().catch((e: unknown) => { console.error(e); ui.innerHTML = '<div class="load"><p style="max-width:32em;text-align:center">Игра не запустилась. Обнови страницу. Если не помогло, открой её в свежем Chrome или Edge с включённым аппаратным ускорением.</p></div>'; });

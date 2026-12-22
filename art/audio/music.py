@@ -27,12 +27,12 @@ BOSS_TH = [(0,3,'D3',.9),(3,2,'A3',1),(5,1,'Bb3',.95),(6,1,'A3',.9), (7,1,'G3',.
            (42,3,'Ab3',1.05),(45,2,'G3',.95),(47,1,'F3',.95),(48,1,'Eb3',1), (49,6.7,'D3',1.05)]
 
 LV = {  # mix balance: gated loudness of each stem before the bus, dB
- 'music_battle_a': dict(doira=-18, doira2=-26, nagora=-17.5, bass=-20.5, dutar=-24, metal=-28, drone=-30, fx=-29),
+ 'music_battle_a': dict(doira=-15.5, doira2=-21.5, nagora=-19.5, bass=-22.5, dutar=-21, metal=-24, drone=-31, fx=-28),
  'music_battle_b': dict(sato=-19, ghijak=-20, rubab=-22, chang=-25, karnay=-19, choir=-23.5, doira=-27, fx=-30),
  'music_menu': dict(drone=-29, sato=-21, dutar=-22, chang=-29, choir=-29, doira=-30, wind=-40),
- 'music_boss': dict(nagora=-17.5, doira=-19.5, doira2=-26, bass=-20.5, karnay=-18, choir=-22.5, sato=-22, rubab=-22.5, metal=-28, fx=-28, drone=-30),
+ 'music_boss': dict(nagora=-18, doira=-16, doira2=-22, bass=-22.5, karnay=-20, choir=-25.5, sato=-23, rubab=-21.5, metal=-25, fx=-28, drone=-32),
  'music_dawn': dict(sato=-19, ghijak=-22, dutar=-23, chang=-23, karnay=-20.5, choir=-21, nagora=-22, doira=-24, metal=-29, bass=-26)}
-TILT = {'music_menu': 1.5, 'music_dawn': 2.0}
+TILT = {'music_menu': 1.5, 'music_dawn': 2.0, 'music_battle_a': 3.5, 'music_boss': 3.0}
 class Song:
     def __init__(s, name, step, steps, loop=True, tail=4.0):
         s.name, s.step, s.L, s.loop = name, step, step*steps, loop; s.tail = N(tail); s.tr = {}; s.r = R(zlib.crc32(name.encode())); s.bpm = 60*SR/(step*4)
@@ -219,7 +219,7 @@ def menu():
 # ================= BOSS =================
 def boss():
     U = 4300; s = Song('music_boss', U, 40*14); s.bpm = 60*SR/(U*4)
-    s.track('nagora', .2, 'court', .85); s.track('doira', .16, 'court', .58, 60); s.track('doira2', .2, 'court', .40, 130); s.track('bass', .04, 'small', .55, None, .45); s.track('karnay', .28, 'huge', .52, 38); s.track('choir', .3, 'huge', 3.2, 60); s.track('sato', .28, 'court', .40, 160); s.track('rubab', .15, 'court', .42, 100); s.track('metal', .28, 'huge', .55, 350); s.track('fx', .22, 'huge', .35, 100); s.track('drone', 0, 'court', .2, 35, .4)
+    s.track('nagora', .2, 'court', .85); s.track('doira', .16, 'court', .58, 60); s.track('doira2', .2, 'court', .40, 130); s.track('bass', .04, 'small', .55, None, .45); s.track('karnay', .22, 'court', .52, 38, .35); s.track('choir', .25, 'huge', 3.2, 90, .45); s.track('sato', .28, 'court', .40, 160); s.track('rubab', .15, 'court', .42, 100); s.track('metal', .28, 'huge', .55, 350); s.track('fx', .22, 'huge', .35, 100); s.track('drone', 0, 'court', .2, 35, .4)
     p1 = ["D.kkTk D.k. S.kk", "D.kkTk DkT. S.kk", "D.kkTk D.k. S.kk", "DkTkDk SkTk SSTk"]; p1 = [x.replace(' ', '')[:14] for x in p1]; p2 = ["DkkDkkTkDkSkkk", "DkkDkkTkDkSkSk", "DkkDkkTkDkSkkk", "DSkDSkTTDDSSSS"]
     n1 = ["X.....X...x...", "X.....x...X...", "X.....X...x...", "X..x..X.x.X.X."]; n2 = ["X..x..X..xX.x.", "X..x..X..xX.xx", "X..x..X..xX.x.", "X.XX.XX.XXXXXX"]; nh = ["X.............", "......x...X...", "X.............", "X.....X...X.XX"]
     root = ['D','D','D','D','D','D','Eb','D'] + ['D','D','D','Eb','Bb','G','Ab','D'] + ['D','Eb','D','F','D','Eb','Ab','D'] + ['D','D','D','Eb','Bb','G','Ab','D'] + ['D','D','C','C','Bb','Bb','Ab','A']
@@ -249,7 +249,7 @@ def boss():
         for st in (0, 6, 10): s.strum('rubab', 'dutar', b*14+st, [RF[root[b]], hz(RF[root[b]])*1.5, hz(RF[root[b]])*2, hz(RF[root[b]])*4], .5, .9, .6, -.2, .007)
     s.roll(38*14, 40*14, .15, .8, 'doira', 'ka', 1)
     s.track('drone').y[:s.L] += drone([('D1', .8), ('D2', 1), ('A2', .4), ('Eb3', .14)], s.L/SR, 8, 1.0)
-    return s.export(-14.5, 1.0)
+    return s.export(-15.5, 1.0)
 
 # ================= DAWN =================
 def dawn():

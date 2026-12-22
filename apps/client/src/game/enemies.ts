@@ -6,14 +6,14 @@ export type Kind = 'ghoul' | 'boom' | 'djinn' | 'div' | 'white' | 'azh';
 export const KINDS: Kind[] = ['ghoul', 'boom', 'djinn', 'div', 'white', 'azh'];
 export const S = { spawn: 0, move: 1, attack: 2, leap: 3, stun: 4, cast: 5, slam: 6, throw: 7, roar: 8, charge: 9, jump: 10, fuse: 11 } as const;
 interface Def { model: ModelId; hp: number; r: number; h: number; sp: number; dmg: number; scale: number; mass: number; skin: Skin; orbs: number; name: string }
-const RED = '#ff3355';
+const RED = '#ff3355', EYE = '#ff1230';
 export const DEF: Record<Kind, Def> = {
   ghoul: { model: 'ghoul', hp: 45, r: 0.5, h: 1.75, sp: 6.0, dmg: 9, scale: 1.05, mass: 1, skin: {}, orbs: 1, name: 'Гуль' },
   boom: { model: 'ghoul', hp: 38, r: 0.58, h: 1.9, sp: 7.0, dmg: 26, scale: 1.18, mass: 1, skin: { body: { color: '#4a1420', rough: 0.4 }, glow: { color: '#300008', emissive: '#ff5a3a', ei: 9 } }, orbs: 1, name: 'Взрывной гуль' },
   djinn: { model: 'djinn', hp: 70, r: 0.62, h: 2.1, sp: 6.5, dmg: 11, scale: 1, mass: 0.9, skin: {}, orbs: 2, name: 'Джинн' },
   div: { model: 'div', hp: 420, r: 1.05, h: 3.4, sp: 3.7, dmg: 30, scale: 1, mass: 7, skin: {}, orbs: 7, name: 'Див' },
-  white: { model: 'div', hp: 2600, r: 1.7, h: 6.4, sp: 5.2, dmg: 30, scale: 1.9, mass: 40, skin: { body: { color: '#c9ccd8', rough: 0.5 }, cloth: { color: '#2b3a6b' }, horn: { color: '#20222e' }, glow: { color: '#180006', emissive: RED, ei: 6 } }, orbs: 30, name: 'Белый Див' },
-  azh: { model: 'azhdaha_head', hp: 6500, r: 3, h: 6, sp: 20, dmg: 24, scale: 1, mass: 999, skin: {}, orbs: 60, name: 'Аждаха' },
+  white: { model: 'div', hp: 2900, r: 1.7, h: 6.4, sp: 5.2, dmg: 26, scale: 1.9, mass: 40, skin: { body: { color: '#c9ccd8', rough: 0.5 }, cloth: { color: '#2b3a6b' }, horn: { color: '#20222e' }, glow: { color: '#180006', emissive: EYE, ei: 2 } }, orbs: 30, name: 'Белый Див' },
+  azh: { model: 'azhdaha_head', hp: 8200, r: 3, h: 6, sp: 20, dmg: 24, scale: 1, mass: 999, skin: {}, orbs: 60, name: 'Аждаха' },
 };
 export interface En { id: number; kind: Kind; d: Def; pos: Vector3; vel: Vector3; yaw: number; hp: number; max: number; st: number; t: number; cd: number; cd2: number; tgt: number; ground: boolean; did: boolean; act: Actor | null; dead: number; burn: number; burnD: number; burnT: number; by: number; wet: number; chill: number; frozen: number; shock: number; stun: number; flash: number; react: number; dmg: number; to: Vector3; net: Vector3; nyaw: number; az: Azhdaha | null; seen: number; phase: number; n: number; hpShow: number; step: number; kb: Vector3; voice: number; flags: number }
 export type Atk = [string, ...(number | number[])[]];
@@ -24,7 +24,7 @@ export class Enemies {
   init() { this.bars = new Bars(); }
   // ---------- появление
   prewarm() { for (const [k, n] of [['ghoul', 16], ['boom', 5], ['djinn', 6], ['div', 3]] as [Kind, number][]) { const l: Actor[] = []; for (let i = 0; i < n; i++) l.push(this.mk(k)); this.pool.set(k, l); } }
-  private mk(k: Kind) { const d = DEF[k]; const a = G.models.make(d.model, d.skin, { rim: k === 'white' ? 2 : 1.6 }); a.root.scale.setScalar(d.scale); return a; }
+  private mk(k: Kind) { const d = DEF[k]; const a = G.models.make(d.model, d.skin, { rim: k === 'white' ? 1.1 : 0.85 }); a.root.scale.setScalar(d.scale); return a; }
   private get(k: Kind) { const a = this.pool.get(k)?.pop() ?? this.mk(k); a.dis.value = 0; a.flash.value = 0; a.frost.value = 0; a.root.visible = true; a.cur = ''; a.mixer.stopAllAction(); a.glow(1); G.scene3().add(a.root); return a; }
   private put(e: En) { if (!e.act) return; G.scene3().remove(e.act.root); if (e.kind !== 'azh') { const l = this.pool.get(e.kind) ?? []; l.push(e.act); this.pool.set(e.kind, l); } e.act = null; }
   private add(kind: Kind, id: number, p: Vector3, hp: number): En { const d = DEF[kind]; const e: En = { id, kind, d, pos: p.clone(), vel: v3(), yaw: rand(TAU), hp, max: hp, st: S.spawn, t: 0, cd: rand(0.3, 1.4), cd2: rand(2, 5), tgt: -1, ground: true, did: false, act: null, dead: 0, burn: 0, burnD: 0, burnT: 0, by: -1, wet: 0, chill: 0, frozen: 0, shock: 0, stun: 0, flash: 0, react: 0, dmg: d.dmg, to: v3(), net: p.clone(), nyaw: 0, az: null, seen: 0, phase: 0, n: 0, hpShow: 0, step: 0, kb: v3(), voice: rand(1, 6), flags: 0 }; if (kind === 'azh') e.az = new Azhdaha(e); else e.act = this.get(kind); this.list.push(e); this.map.set(id, e); this.spawnFx(e); return e; }
@@ -35,7 +35,7 @@ export class Enemies {
   clear() { for (const e of this.list) { this.put(e); e.az?.dispose(); } this.list = []; this.map.clear(); this.targets = []; for (const s of this.shots) s.end(); this.shots = []; }
   // ---------- урон по врагам (считает тот, кто попал)
   hit(t: Target, o: HitOpt) {
-    if (t.kind === 'p') { G.net.pvpHit(t.root, o); return; } const e = this.map.get(t.root); if (!e || e.dead || e.st === S.spawn && e.kind === 'azh') return; const m = G.player.mods; let d = o.dmg, crit = false, tag = ''; if (!o.dot && Math.random() < m.crit) { crit = true; d *= m.critMul; }
+    if (t.kind === 'p') { G.net.pvpHit(t.root, o); return; } const e = this.map.get(t.root); if (!e || e.dead) return; const m = G.player.mods; let d = o.dmg, crit = false, tag = ''; if (!o.dot && Math.random() < m.crit) { crit = true; d *= m.critMul; }
     if (!o.dot && e.react <= 0) {
       const cold = e.frozen > 0 || e.wet > 0 || e.chill >= 3; const at = t.c.clone();
       if (o.el === 'fire' && cold || o.el === 'water' && e.burn > 0 && (o.wet || o.freeze || o.heavy)) { tag = 'Пар!'; e.react = 0.8; e.wet = e.frozen = 0; after(0.02, () => { FXS.steam(at, 3.6); G.spells.boomQuiet(at, 3.6, 46, 'fire'); }); }
@@ -149,8 +149,10 @@ export class Enemies {
     }
     for (let i = this.shots.length - 1; i >= 0; i--) { const s = this.shots[i]!; if (!s.u(dt)) { const k = this.shots.indexOf(s); if (k >= 0) this.shots.splice(k, 1); s.end(); } }
     // цели для заклинаний
-    const T = this.targets; T.length = 0; for (const e of this.list) { if (e.dead) continue; if (e.az) { e.az.proxies(T); continue; } const hh = Math.max(0, e.d.h / 2 - e.d.r); if (e.st === S.spawn && e.t < 0.35) continue; T.push({ id: e.id, root: e.id, kind: 'e', c: e.pos.clone().setY(e.pos.y + e.d.h / 2), r: e.d.r, hh, mul: 1 }); } G.remotes.targets(T); this.bars.update(this.list, dt);
+    const T = this.targets; T.length = 0; for (const e of this.list) { if (e.dead) continue; if (e.az) { e.az.proxies(T); continue; } const hh = Math.max(0, e.d.h / 2 - e.d.r); if (e.st === S.spawn && e.t < 0.35) continue; T.push({ id: e.id, root: e.id, kind: 'e', c: e.pos.clone().setY(e.pos.y + e.d.h / 2), r: e.d.r, hh, mul: 1 }); } this.shove(T, dt); G.remotes.targets(T); this.bars.update(this.list, dt);
   }
+  /** большие тела не дают зайти внутрь себя */
+  private shove(T: Target[], dt: number) { const p = G.player; if (!p.alive || p.free) return; for (const t of T) { const e = this.map.get(t.root); if (!e || e.d.mass <= 5 && !e.az || e.st === S.spawn && !e.az) continue; const dx = p.pos.x - t.c.x, dz = p.pos.z - t.c.z, y = p.pos.y + 0.9 - t.c.y, R = t.r + 0.55; const v = Math.max(0, Math.abs(y) - t.hh - 0.7); if (v >= t.r) continue; const w = Math.sqrt(R * R - v * v * 0.9), d = Math.hypot(dx, dz); if (d >= w) continue; const nx = d > 0.01 ? dx / d : Math.sin(p.yaw), nz = d > 0.01 ? dz / d : Math.cos(p.yaw), m = Math.min(w - d, 16 * dt); p.pos.x += nx * m; p.pos.z += nz * m; const q = p.vel.x * nx + p.vel.z * nz; if (q < 0) { p.vel.x -= nx * q; p.vel.z -= nz * q; } } }
   private drop(e: En) { this.put(e); e.az?.dispose(); this.map.delete(e.id); const i = this.list.indexOf(e); if (i >= 0) this.list.splice(i, 1); }
   private look(e: En, dt: number) {
     if (e.az) { e.az.look(dt); return; } const a = e.act!; const fz = e.frozen > 0, hs = Math.hypot(e.vel.x, e.vel.z); a.frost.value = damp(a.frost.value, fz ? 1 : clamp(e.chill / 8) * 0.45, 14, dt); a.flash.value = e.flash; let sink = 0; if (e.st === S.spawn) { const k = clamp(e.t / (e.kind === 'white' ? 1.5 : 0.7)); sink = -(1 - k * (2 - k)) * e.d.h; if (e.kind === 'djinn') { sink = 0; a.dis.value = 1 - k; } } else if (e.kind === 'djinn') a.dis.value = 0;

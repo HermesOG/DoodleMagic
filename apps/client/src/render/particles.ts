@@ -50,7 +50,7 @@ export class Particles {
         if(iE.w>.001){ vec3 vel = iV.xyz*exp(-dr*t)+vec3(0.,-iE.y*t,0.); vec2 dv = (viewMatrix*vec4(vel,0.)).xy; float l = length(dv); vec2 a = l>1e-4 ? dv/l : vec2(1.,0.); float L = sz*(1.+min(l*iE.w,14.)); o = a*c.x*L + vec2(-a.y,a.x)*c.y*sz; }
         else { float cs = cos(r), sn = sin(r); o = vec2(c.x*cs-c.y*sn, c.x*sn+c.y*cs)*sz; }
         mv.xy += o; gl_Position = projectionMatrix*mv; vW = p; vK = k;
-        float a = iC.a*smoothstep(0.,.08,k)*(1.-smoothstep(.55,1.,k)); vC = vec4(mix(iC.rgb,iF.rgb,smoothstep(0.,.8,k)),a); a *= smoothstep(.15,.6,-mv.z); vC.a = a;
+        float a = iC.a*smoothstep(0.,.08,k)*(1.-smoothstep(.55,1.,k)); vC = vec4(mix(iC.rgb,iF.rgb,smoothstep(0.,.8,k)),a); a *= smoothstep(.1+sz*.35,.45+sz*1.25,-mv.z); vC.a = a;
         vec2 cell = vec2(mod(iD.z,4.),floor(iD.z/4.)); vU = (cell+vec2(c.x+.5,.5-c.y)*.96+.02)/4.; }`,
       fragmentShader: /* glsl */ `varying vec4 vC; varying vec2 vU; varying vec3 vW; varying float vK; uniform sampler2D uT; uniform vec3 uAmbTop; ${FOG_GLSL}
       void main(){ vec4 t = texture2D(uT,vU); float a = t.a*vC.a; if(a<.003) discard; vec3 c = vC.rgb*t.rgb; ${add ? 'gl_FragColor = vec4(c*a, 0.);' : 'c = worldFog(c*(uAmbTop*1.5+vec3(.35,.24,.2)), vW, cameraPosition); gl_FragColor = vec4(c*a, a);'} }`,

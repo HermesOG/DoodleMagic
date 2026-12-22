@@ -261,7 +261,7 @@
   },
   "death": {
    "file": "death.mp3",
-   "gain": 0.758,
+   "gain": 0.794,
    "loop": false,
    "loopStart": 0,
    "loopEnd": 0
@@ -331,14 +331,14 @@
   },
   "victory": {
    "file": "victory.mp3",
-   "gain": 0.89,
+   "gain": 0.916,
    "loop": false,
    "loopStart": 0,
    "loopEnd": 0
   },
   "defeat": {
    "file": "defeat.mp3",
-   "gain": 0.719,
+   "gain": 0.563,
    "loop": false,
    "loopStart": 0,
    "loopEnd": 0

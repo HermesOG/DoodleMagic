@@ -25,8 +25,9 @@ export class Sound {
   /** целевые громкости дорожек: остальное затихает */
   music(w: Record<string, number>) { this.want = w; }
   muffle(k: number) { if (this.ctx) this.lp.frequency.setTargetAtTime(20000 * Math.pow(1 - clamp(k) * 0.96, 2) + 300, this.ctx.currentTime, 0.1); }
+  private wind = false;
   update(dt: number) {
-    if (!this.ctx || !this.man) return; const names = new Set([...Object.keys(this.want), ...this.mus.keys()]);
+    if (!this.ctx || !this.man) return; if (!this.wind && this.buf.has('wind_loop')) { this.wind = true; this.loop('wind_loop', 0.55); } const names = new Set([...Object.keys(this.want), ...this.mus.keys()]);
     if (this.want['music_battle_a'] !== undefined && !this.mus.has('music_battle_a') && this.buf.has('music_battle_a') && this.buf.has('music_battle_b')) { for (const n of ['music_battle_a', 'music_battle_b']) { this.mus.get(n)?.stop(0.1); const l = this.mk(n, this.man.music[n], this.musG, 0); if (l) { this.mus.set(n, l); this.lvl[n] = 0; } } }
     for (const n of names) { const w = this.want[n] ?? 0; let l = this.mus.get(n); if (!l && w > 0 && !n.startsWith('music_battle')) { l = this.mk(n, this.man.music[n], this.musG, 0) ?? undefined; if (l) { this.mus.set(n, l); this.lvl[n] = 0; } } if (!l) continue; const v = (this.lvl[n] = damp(this.lvl[n] ?? 0, w, w > (this.lvl[n] ?? 0) ? 1.6 : 0.9, dt)); l.g.gain.value = v * (this.man.music[n]?.gain ?? 1); if (w === 0 && v < 0.01 && !(n === 'music_battle_b' && (this.want['music_battle_a'] ?? 0) > 0)) { l.stop(0.1); this.mus.delete(n); } }
   }
