@@ -3,22 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DoodleMagic</title>
-    <meta name="description" content="DoodleMagic — дуэль магов с друзьями прямо в браузере. Открой ссылку — через 30 секунд ты в бою." />
-    <!-- превью ссылки в чатах (раунд 4, Р10); og:url нет: ссылка на комнату /r/КОД должна вести в комнату, а не на главную -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DoodleMagic" />
-    <meta property="og:locale" content="ru_RU" />
-    <meta property="og:title" content="DoodleMagic — дуэль магов с друзьями" />
-    <meta property="og:description" content="Открой ссылку — через 30 секунд ты в бою" />
-    <meta property="og:image" content="https://doodle-magic-eight.vercel.app/og.jpg" />
-    <meta property="og:image:alt" content="Кадр боя DoodleMagic" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <title>Аждаха</title>
+    <meta name="description" content="Змей проглотил солнце. Выбери стихию и верни рассвет над Регистаном: один или с друзьями, прямо в браузере." />
+    <meta property="og:title" content="Аждаха" />
+    <meta property="og:description" content="Змей проглотил солнце. Верни рассвет: один или с друзьями, прямо в браузере." />
+    <meta property="og:image" content="/og.jpg" />
+    <meta name="theme-color" content="#070a16" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <style>html,body{margin:0;height:100%;background:#070a16;overflow:hidden}canvas{display:block}</style>
   </head>
-  <body>
-    <main id="app"></main>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+  <body><canvas id="c"></canvas><div id="ui"></div><script type="module" src="/src/main.ts"></script></body>
 </html>

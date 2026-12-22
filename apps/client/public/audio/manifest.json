@@ -1,0 +1,529 @@
+{
+ "sfx": {
+  "fire_cast": {
+   "file": "fire_cast.mp3",
+   "gain": 0.635,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "zap1": {
+   "file": "zap1.mp3",
+   "gain": 1.097,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "ghoul1": {
+   "file": "ghoul1.mp3",
+   "gain": 0.451,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "rock_hit": {
+   "file": "rock_hit.mp3",
+   "gain": 1.014,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "hit": {
+   "file": "hit.mp3",
+   "gain": 1.23,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "fireball_cast": {
+   "file": "fireball_cast.mp3",
+   "gain": 0.697,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "explosion_small": {
+   "file": "explosion_small.mp3",
+   "gain": 0.857,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "explosion_big": {
+   "file": "explosion_big.mp3",
+   "gain": 1.076,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "fire_ignite": {
+   "file": "fire_ignite.mp3",
+   "gain": 0.982,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "ice_cast": {
+   "file": "ice_cast.mp3",
+   "gain": 0.499,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "ice_hit": {
+   "file": "ice_hit.mp3",
+   "gain": 0.701,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "freeze": {
+   "file": "freeze.mp3",
+   "gain": 0.62,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "shatter": {
+   "file": "shatter.mp3",
+   "gain": 0.718,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "wave_cast": {
+   "file": "wave_cast.mp3",
+   "gain": 0.649,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "heal": {
+   "file": "heal.mp3",
+   "gain": 0.301,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "blizzard_loop": {
+   "file": "blizzard_loop.mp3",
+   "gain": 0.42,
+   "loop": true,
+   "loopStart": 1.0,
+   "loopEnd": 7.0
+  },
+  "rock_cast": {
+   "file": "rock_cast.mp3",
+   "gain": 1.018,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "spikes": {
+   "file": "spikes.mp3",
+   "gain": 0.987,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "quake": {
+   "file": "quake.mp3",
+   "gain": 1.184,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "shield_up": {
+   "file": "shield_up.mp3",
+   "gain": 1.088,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "zap2": {
+   "file": "zap2.mp3",
+   "gain": 1.093,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "zap3": {
+   "file": "zap3.mp3",
+   "gain": 1.039,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "thunder": {
+   "file": "thunder.mp3",
+   "gain": 1.165,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "tornado_loop": {
+   "file": "tornado_loop.mp3",
+   "gain": 0.387,
+   "loop": true,
+   "loopStart": 1.0,
+   "loopEnd": 6.0
+  },
+  "dash": {
+   "file": "dash.mp3",
+   "gain": 0.332,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "jump": {
+   "file": "jump.mp3",
+   "gain": 0.381,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "jump2": {
+   "file": "jump2.mp3",
+   "gain": 0.328,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "step1": {
+   "file": "step1.mp3",
+   "gain": 0.426,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "step2": {
+   "file": "step2.mp3",
+   "gain": 0.519,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "step3": {
+   "file": "step3.mp3",
+   "gain": 0.417,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "step4": {
+   "file": "step4.mp3",
+   "gain": 0.429,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "land": {
+   "file": "land.mp3",
+   "gain": 0.466,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "pad": {
+   "file": "pad.mp3",
+   "gain": 0.689,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "crit": {
+   "file": "crit.mp3",
+   "gain": 1.204,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "kill": {
+   "file": "kill.mp3",
+   "gain": 0.712,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "hurt": {
+   "file": "hurt.mp3",
+   "gain": 0.797,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "low_hp_loop": {
+   "file": "low_hp_loop.mp3",
+   "gain": 0.461,
+   "loop": true,
+   "loopStart": 1.0,
+   "loopEnd": 4.4
+  },
+  "death": {
+   "file": "death.mp3",
+   "gain": 0.758,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "orb1": {
+   "file": "orb1.mp3",
+   "gain": 0.341,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "orb2": {
+   "file": "orb2.mp3",
+   "gain": 0.393,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "orb3": {
+   "file": "orb3.mp3",
+   "gain": 0.517,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "ult_ready": {
+   "file": "ult_ready.mp3",
+   "gain": 0.862,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "ult_cast": {
+   "file": "ult_cast.mp3",
+   "gain": 1.035,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "cards": {
+   "file": "cards.mp3",
+   "gain": 0.445,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "card_pick": {
+   "file": "card_pick.mp3",
+   "gain": 0.927,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "wave_start": {
+   "file": "wave_start.mp3",
+   "gain": 1.127,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "wave_clear": {
+   "file": "wave_clear.mp3",
+   "gain": 0.923,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "victory": {
+   "file": "victory.mp3",
+   "gain": 0.89,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "defeat": {
+   "file": "defeat.mp3",
+   "gain": 0.719,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "ui_hover": {
+   "file": "ui_hover.mp3",
+   "gain": 1.011,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "ui_click": {
+   "file": "ui_click.mp3",
+   "gain": 0.96,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "ghoul2": {
+   "file": "ghoul2.mp3",
+   "gain": 0.392,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "ghoul3": {
+   "file": "ghoul3.mp3",
+   "gain": 0.501,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "ghoul_attack": {
+   "file": "ghoul_attack.mp3",
+   "gain": 0.421,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "ghoul_die1": {
+   "file": "ghoul_die1.mp3",
+   "gain": 0.392,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "ghoul_die2": {
+   "file": "ghoul_die2.mp3",
+   "gain": 0.447,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "djinn_cast": {
+   "file": "djinn_cast.mp3",
+   "gain": 0.488,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "djinn_die": {
+   "file": "djinn_die.mp3",
+   "gain": 0.489,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "div_roar": {
+   "file": "div_roar.mp3",
+   "gain": 0.9,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "div_slam": {
+   "file": "div_slam.mp3",
+   "gain": 1.19,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "div_step": {
+   "file": "div_step.mp3",
+   "gain": 0.833,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "div_die": {
+   "file": "div_die.mp3",
+   "gain": 0.918,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "boss_roar": {
+   "file": "boss_roar.mp3",
+   "gain": 1.136,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "boss_breath_loop": {
+   "file": "boss_breath_loop.mp3",
+   "gain": 0.633,
+   "loop": true,
+   "loopStart": 1.0,
+   "loopEnd": 5.0
+  },
+  "boss_hurt": {
+   "file": "boss_hurt.mp3",
+   "gain": 0.835,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "boss_die": {
+   "file": "boss_die.mp3",
+   "gain": 1.144,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "orb_shot": {
+   "file": "orb_shot.mp3",
+   "gain": 0.497,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "steam": {
+   "file": "steam.mp3",
+   "gain": 0.585,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0
+  },
+  "wind_loop": {
+   "file": "wind_loop.mp3",
+   "gain": 0.234,
+   "loop": true,
+   "loopStart": 1.0,
+   "loopEnd": 13.0
+  }
+ },
+ "music": {
+  "music_menu": {
+   "file": "music_menu.mp3",
+   "gain": 0.85,
+   "loop": true,
+   "loopStart": 1.0,
+   "loopEnd": 54.336236,
+   "bpm": 71.996
+  },
+  "music_battle_a": {
+   "file": "music_battle_a.mp3",
+   "gain": 1.0,
+   "loop": true,
+   "loopStart": 1.0,
+   "loopEnd": 59.177596,
+   "bpm": 132.01
+  },
+  "music_battle_b": {
+   "file": "music_battle_b.mp3",
+   "gain": 0.9,
+   "loop": true,
+   "loopStart": 1.0,
+   "loopEnd": 59.177596,
+   "bpm": 132.01
+  },
+  "music_boss": {
+   "file": "music_boss.mp3",
+   "gain": 1.0,
+   "loop": true,
+   "loopStart": 1.0,
+   "loopEnd": 55.603175,
+   "bpm": 153.837
+  },
+  "music_dawn": {
+   "file": "music_dawn.mp3",
+   "gain": 1.0,
+   "loop": false,
+   "loopStart": 0,
+   "loopEnd": 0,
+   "bpm": 84.0
+  }
+ }
+}

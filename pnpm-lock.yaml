@@ -175,21 +175,21 @@ importers:
 
   apps/client:
     dependencies:
-      '@doodlemagic/arena':
-        specifier: workspace:*
-        version: link:../../packages/arena
-      '@doodlemagic/protocol':
-        specifier: workspace:*
-        version: link:../../packages/protocol
-      '@doodlemagic/sim':
-        specifier: workspace:*
-        version: link:../../packages/sim
+      '@fontsource-variable/golos-text':
+        specifier: ^5.0.0
+        version: 5.3.1
+      '@fontsource/philosopher':
+        specifier: ^5.0.0
+        version: 5.3.1
       peerjs:
         specifier: 1.5.5
         version: 1.5.5
       three:
         specifier: 0.186.1
         version: 0.186.1
+      three-mesh-bvh:
+        specifier: 0.10.1
+        version: 0.10.1(three@0.186.1)
     devDependencies:
       '@types/three':
         specifier: 0.186.0
@@ -198,20 +198,16 @@ importers:
         specifier: ^8.3.4
         version: 8.3.4
 
-  packages/arena:
-    dependencies:
-      '@doodlemagic/sim':
-        specifier: workspace:*
-        version: link:../sim
-
-  packages/protocol: {}
-
-  packages/sim: {}
-
 packages:
 
   '@dimforge/rapier3d-compat@0.12.0':
     resolution: {integrity: sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow==}
+
+  '@fontsource-variable/golos-text@5.3.1':
+    resolution: {integrity: sha512-ECpitUEGUqJyKxKO3J3ZAMLcJ4oQmhDBamWTQ4bXgjiuKDJ8+8QsX97CdvDa8SoTGYMAz6YxSRweCnoh8xfgrA==}
+
+  '@fontsource/philosopher@5.3.1':
+    resolution: {integrity: sha512-sOWBVAIFyszuwZ0Ss0IChSwXVBGALPolnm3YyeMuU9/0foyAxHRnUTP3VlplVRTK+YfmK05q44y0XiuIOLl63Q==}
 
   '@jridgewell/resolve-uri@3.1.2':
     resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
@@ -649,6 +645,11 @@ packages:
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
+  three-mesh-bvh@0.10.1:
+    resolution: {integrity: sha512-iFaMOwSfUV34x6t5b5rxjfQ/uiobViRUh2xEZhFsNjsFB20mYeNfSSkLgSibysLuxMA0yPXhSrXiTvZNBjKRIw==}
+    peerDependencies:
+      three: '>= 0.159.0'
+
   three@0.186.1:
     resolution: {integrity: sha512-blFeqb49wRCSGUGj7gtpfnSGHy2lwDk94RhUmS1c/hTby70kvChbWpkJ4Pm1390LqzzvTmzgXKHPEafJwCb8jA==}
 
@@ -765,6 +766,10 @@ packages:
 snapshots:
 
   '@dimforge/rapier3d-compat@0.12.0': {}
+
+  '@fontsource-variable/golos-text@5.3.1': {}
+
+  '@fontsource/philosopher@5.3.1': {}
 
   '@jridgewell/resolve-uri@3.1.2': {}
 
@@ -1050,6 +1055,10 @@ snapshots:
   source-map-js@1.2.2: {}
 
   std-env@4.3.0: {}
+
+  three-mesh-bvh@0.10.1(three@0.186.1):
+    dependencies:
+      three: 0.186.1
 
   three@0.186.1: {}
 

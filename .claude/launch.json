@@ -1,11 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    {
-      "name": "client",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@doodlemagic/client", "dev", "--port", "5173", "--strictPort"],
-      "port": 5173
-    }
+    { "name": "game", "runtimeExecutable": "pnpm", "runtimeArgs": ["--filter", "@azhdaha/client", "dev", "--port", "5173", "--strictPort"], "port": 5173 }
   ]
 }

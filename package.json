@@ -1,13 +1,13 @@
 {
-  "name": "doodlemagic",
+  "name": "azhdaha",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.14.0",
   "scripts": {
-    "test": "vitest run",
-    "typecheck": "pnpm -r --if-present typecheck",
-    "dev:client": "pnpm --filter @doodlemagic/client dev",
-    "build:client": "pnpm --filter @doodlemagic/client build"
+    "dev": "pnpm --filter @azhdaha/client dev",
+    "build": "pnpm --filter @azhdaha/client build",
+    "typecheck": "pnpm --filter @azhdaha/client typecheck",
+    "test": "vitest run --root apps/client"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

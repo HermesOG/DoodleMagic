@@ -1,6 +1,6 @@
 {
-  "name": "@doodlemagic/client",
-  "version": "0.0.0",
+  "name": "@azhdaha/client",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,11 +10,11 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@doodlemagic/arena": "workspace:*",
-    "@doodlemagic/protocol": "workspace:*",
-    "@doodlemagic/sim": "workspace:*",
+    "@fontsource/philosopher": "^5.0.0",
+    "@fontsource-variable/golos-text": "^5.0.0",
     "peerjs": "1.5.5",
-    "three": "0.186.1"
+    "three": "0.186.1",
+    "three-mesh-bvh": "0.10.1"
   },
   "devDependencies": {
     "@types/three": "0.186.0",

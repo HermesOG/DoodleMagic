@@ -10,3 +10,9 @@ design/nettest/
 
 # рабочие копии агентов (git worktree)
 .claude/worktrees/
+
+# большие промежуточные файлы Blender: собираются скриптами из art/
+*.blend
+*.blend1
+*.npz
+__pycache__/

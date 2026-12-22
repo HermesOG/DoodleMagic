@@ -1,100 +1,31 @@
-import "./style.css";
-import { deviceKind } from "./config";
-import { mountNettest } from "./nettest/page";
-
-/** Страница по пути: /play — хост комнаты, /r/КОД — игрок (плохой код — noRoom), прочее — как раньше. */
-export type Route =
-  | { page: "nettest" }
-  | { page: "renderTest" }
-  | { page: "fxTest" }
-  | { page: "host" }
-  | { page: "join"; code: string }
-  | { page: "noRoom" }
-  | { page: "sandbox" };
-
-/** Путь комнаты игрока: /r и всё под /r/. */
-export const isRoomPath = (pathname: string): boolean => pathname === "/r" || pathname.startsWith("/r/");
-
-/**
- * Разбор маршрута. parseRoom — net/room.parseRoomPath: он тянет за собой симуляцию (протокол знает стихии), поэтому
- * main.ts грузит его отдельным чанком и только на путях комнаты — /nettest остаётся лёгким.
- */
-export function routeOf(pathname: string, parseRoom: (pathname: string) => string | null): Route {
-  if (pathname.startsWith("/nettest")) return { page: "nettest" };
-  if (pathname.startsWith("/render-test")) return { page: "renderTest" };
-  if (pathname.startsWith("/fx-test")) return { page: "fxTest" };
-  if (pathname === "/play" || pathname === "/play/") return { page: "host" };
-  if (isRoomPath(pathname)) {
-    const code = parseRoom(pathname);
-    return code ? { page: "join", code } : { page: "noRoom" };
-  }
-  return { page: "sandbox" };
-}
-
-export const NO_ROOM_TITLE = "Нет такой комнаты";
-export const NEED_PC_TITLE = "Нужен компьютер с клавиатурой и мышью";
-
-/** Простой экран-сообщение без игры: заголовок, пояснение и ссылка на полигон. */
-function showNotice(app: HTMLElement, title: string, text: string): void {
-  const card = document.createElement("section");
-  card.className = "card";
-  const h = document.createElement("h1");
-  h.textContent = title;
-  const p = document.createElement("p");
-  p.className = "muted";
-  p.textContent = text;
-  const a = document.createElement("a");
-  a.className = "btn secondary";
-  a.href = "/?mode=training";
-  a.textContent = "На полигон";
-  card.append(h, p, a);
-  app.replaceChildren(card);
-}
-
-function open(app: HTMLElement, route: Route): void {
-  // three.js, арена и симуляция грузятся отдельными чанками: /nettest остаётся лёгким
-  const failed = (what: string) => (err: unknown) => {
-    app.textContent = `Не удалось загрузить ${what}: ${err instanceof Error ? err.message : String(err)}`;
-    console.error(err);
+import '@fontsource/philosopher/cyrillic-700.css'; import '@fontsource/philosopher/latin-700.css'; import '@fontsource/philosopher/cyrillic-400.css'; import '@fontsource/philosopher/latin-400.css'; import '@fontsource-variable/golos-text/index.css'; import './ui/ui.css';
+import { Vector3 } from 'three';
+import { Gfx } from './render/gfx'; import { Sky } from './render/sky'; import { Level } from './world/level'; import { makeNoise } from './render/noise'; import { U } from './render/uniforms'; import { Particles } from './render/particles'; import { Vfx } from './render/vfx'; import { Sound } from './audio/sound'; import { Input } from './core/input'; import { G, runTimers } from './game/ctx'; import { Models } from './game/models'; import { Player } from './game/player'; import { Enemies } from './game/enemies'; import { Spells } from './game/spells'; import { Run } from './game/run'; import { Remotes } from './game/remotes'; import { Net } from './net/net'; import { Hud } from './ui/hud'; import { Menu } from './ui/menu'; import { logo } from './ui/icons'; import { clamp, damp } from './core/math';
+const canvas = document.getElementById('c') as HTMLCanvasElement, ui = document.getElementById('ui')!; const Q = new URLSearchParams(location.search);
+canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (G.playing) G.input.unlock(); const d = document.createElement('div'); d.className = 'load'; d.innerHTML = '<p>Видеокарта сбросила картинку. Такое бывает, когда не хватает памяти.</p><button class="go">Запустить снова</button>'; d.querySelector('button')!.addEventListener('click', () => location.reload()); ui.append(d); });
+async function boot() {
+  const ld = document.createElement('div'); ld.className = 'load'; ld.innerHTML = `${logo()}<div><i></i></div>`; ui.append(ld); const bar = ld.querySelector('i')!; const pr = { l: 0, m: 0 }; const show = () => { bar.style.transform = `scaleX(${pr.l * 0.6 + pr.m * 0.4})`; };
+  G.time = 0; G.rdt = 0; G.playing = false; G.mode = 'coop'; G.slow = 0; const g = (G.gfx = new Gfx(canvas)); G.scene3 = () => g.scene; U.uNoise.value = makeNoise(); G.sky = new Sky(g.scene, g.renderer); G.level = new Level(); G.models = new Models(); G.snd = new Sound(); G.input = new Input(canvas); G.player = new Player(); G.spells = new Spells(); G.enemies = new Enemies(); G.remotes = new Remotes(); G.net = new Net(); G.run = new Run(); void G.snd.preload();
+  await Promise.all([G.level.load(g.scene, (k) => { pr.l = k; show(); }), G.models.load((k) => { pr.m = k; show(); }), document.fonts?.load('700 40px Philosopher', 'А1')]);
+  G.fx = new Particles(g.scene); G.vfx = new Vfx(g.scene, g.camera); G.player.buildHands(); G.enemies.init(); G.run.init(); G.enemies.prewarm(); G.hud = new Hud(ui); const menu = new Menu(ui); menu.load(); G.sky.setDawn(0); G.sky.updateEnv(g.scene);
+  // прогреть шейдеры: иначе первый враг и первый взрыв дёргают кадр
+  { const w = (['ghoul', 'djinn', 'div'] as const).map((k) => { const a = G.models.make(k, {}, { rim: 1.6 }); a.root.position.set(0, -200, 0); g.scene.add(a.root); return a.root; }); try { await g.renderer.compileAsync(g.scene, g.camera); } catch { /* скомпилируется на ходу */ } g.scene.remove(...w); }
+  const begin = (m: 'coop' | 'pvp') => { menu.show(false); menu.closePause(); G.player.free = false; G.run.begin(m); G.input.lock(); }; const quit = () => { G.playing = false; G.spells.clear(); G.enemies.clear(); G.run.phase = 'menu'; G.hud.show(false); G.input.unlock(); G.gfx.gray = 0; G.gfx.low = 0; G.player.alive = true; G.player.free = true; G.player.hp = G.player.mods.hp; G.sky.setDawn(0); G.sky.updateEnv(g.scene); G.run.dawn = 0; menu.show(true); };
+  menu.onPlay = () => { const n = G.net; if (n.online && n.host) { if (n.mode === 'pvp' && n.mates.length < 2) { G.hud.toast(''); alert('Для боя друг против друга нужен хотя бы один друг. Отправь ссылку.'); return; } n.start(); } begin(n.online ? n.mode : 'coop'); }; menu.onQuit = () => { G.net.close(); menu.room = ''; quit(); }; G.net.onGo = begin;
+  G.hud.onEnd = (a) => { if (a === 'menu') { if (G.net.online && !G.net.host) G.net.close(); quit(); } else if (a === 'again') menu.onPlay(); else { G.playing = true; G.input.lock(); const e = ['endless']; G.net.run(e); G.run.on(e); } };
+  G.input.onLock = (v) => { if (!v && G.playing && !Q.has('bot')) menu.openPause(true); else if (v) menu.closePause(); };
+  G.input.onKey = (c) => { if (G.hud.choosing && G.playing) { const i = ['Digit1', 'Digit2', 'Digit3'].indexOf(c); if (i >= 0) return G.hud.choose(i); const j = ['Numpad1', 'Numpad2', 'Numpad3'].indexOf(c); if (j >= 0) return G.hud.choose(j); } return false; };
+  canvas.addEventListener('click', () => { if (G.playing && !G.input.locked && !menu.paused) G.input.lock(); });
+  G.player.free = true; let ready = false; let T = 0;
+  const cam = (dt: number) => { T += dt; const c = g.camera, k = T * 0.045; const p = new Vector3(Math.sin(k) * 7 + 3.5, 3.1 + Math.sin(k * 1.7) * 0.7, 16.5 + Math.cos(k) * 4); c.position.lerp(p, ready ? 1 - Math.exp(-2 * dt) : 1); ready = true; c.lookAt(-7.5 + Math.sin(k * 0.8) * 2, 7.2, -30); if (Math.abs(c.fov - 58) > 0.1) { c.fov = 58; c.updateProjectionMatrix(); } if (Math.random() < dt * 14) G.fx.emit({ p: new Vector3(Math.random() * 30 - 15, Math.random() * 5, Math.random() * 30 - 14), c: '#ffb45a', c2: '#ff5a20', k: 1.3, life: [2, 4], size: [0.03, 0.08], v: new Vector3(0.3, 0.35, 0.1), turb: 0.5 }); };
+  const step = (real: number) => {
+    G.rdt = real; const pause = menu.paused && G.playing && G.net.mates.length < 2; G.slow = Math.max(0, G.slow - real); const dt = pause ? 0 : real * (G.slow > 0 && G.net.mates.length < 2 ? 0.3 : 1); if (dt > 0) { G.time += dt; U.uTime.value += dt; runTimers(); }
+    if (dt > 0) { if (G.playing || G.run.phase !== 'menu') { G.player.update(dt); G.spells.update(dt); G.enemies.update(dt); G.remotes.update(dt); G.run.update(dt); G.net.update(dt); } else { cam(dt); G.run.update(dt); } G.vfx.update(dt); }
+    G.level.update(U.uTime.value); if (G.playing) G.hud.update(real); G.snd.listener(g.camera); G.snd.update(real); G.snd.muffle(pause ? 0.7 : G.run.phase !== 'menu' && !G.player.alive ? 0.6 : 0); G.input.end(); G.fx.flush();
   };
-  switch (route.page) {
-    case "nettest":
-      mountNettest(app);
-      break;
-    case "renderTest":
-      import("./render/testPage").then((m) => m.mountRenderTest(app)).catch(failed("рендер"));
-      break;
-    case "fxTest":
-      import("./fx/fxTestPage").then((m) => m.mountFxTest(app)).catch(failed("эффекты"));
-      break;
-    case "noRoom":
-      showNotice(app, NO_ROOM_TITLE, "В ссылке нет кода комнаты или он с ошибкой. Попроси у хоста ссылку ещё раз.");
-      break;
-    case "host":
-    case "join": {
-      if (deviceKind(navigator.userAgent) === "телефон") {
-        showNotice(app, NEED_PC_TITLE, "Бой с друзьями пока только на компьютере: открой эту ссылку там.");
-        break;
-      }
-      const code = route.page === "join" ? route.code : null;
-      import("./pvp/page").then((m) => m.mountPvp(app, code)).catch(failed("игру"));
-      break;
-    }
-    case "sandbox":
-      import("./sandbox/page").then((m) => m.mountSandbox(app)).catch(failed("игру"));
-      break;
-  }
+  let t0 = performance.now(); const loop = (t: number) => { requestAnimationFrame(loop); const ms = t - t0; t0 = t; if (ms <= 0) return; const dt = clamp(ms / 1000, 0.0005, 0.05); step(dt); g.render(dt); g.adapt(ms); (window as never as Record<string, number>)['__f'] = ((window as never as Record<string, number>)['__f'] ?? 0) + 1; }; requestAnimationFrame(loop);
+  // вкладка в фоне: бой друзей не должен замирать
+  const wk = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),40)']))); let wt = performance.now(); wk.onmessage = () => { const n = performance.now(); const d = (n - wt) / 1000; wt = n; if (document.hidden && G.net.online && G.playing) step(clamp(d, 0.001, 0.05)); };
+  ld.classList.add('out'); setTimeout(() => ld.remove(), 900); (window as never as Record<string, unknown>)['G'] = G; (window as never as Record<string, unknown>)['menu'] = menu; void damp;
 }
-
-// в тестах (node) документа нет: модуль только отдаёт routeOf
-if (typeof document !== "undefined") {
-  const app = document.getElementById("app");
-  if (!app) throw new Error("#app missing");
-  const path = location.pathname;
-  if (isRoomPath(path)) {
-    import("./net/room").then((m) => open(app, routeOf(path, m.parseRoomPath))).catch((err: unknown) => {
-      app.textContent = `Не удалось загрузить игру: ${err instanceof Error ? err.message : String(err)}`;
-      console.error(err);
-    });
-  } else open(app, routeOf(path, () => null));
-}
+if (Q.get('dev')) void import('./dev').then((m) => m.dev(canvas, Q.get('dev')!)); else boot().catch((e: unknown) => { console.error(e); ui.innerHTML = '<div class="load"><p style="max-width:32em;text-align:center">Игра не запустилась. Обнови страницу. Если не помогло, открой её в свежем Chrome или Edge с включённым аппаратным ускорением.</p></div>'; });

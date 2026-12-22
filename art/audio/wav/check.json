@@ -1,0 +1,416 @@
+{
+ "fire_cast": {
+  "z": 3.75,
+  "near": "a snare hit 4.3, a snare roll 3.2, an explosion 2.7, a punchy impact hit 2.5",
+  "ast": "Explosion 0.17, Burst, pop 0.07",
+  "p_real": 0.466
+ },
+ "fireball_cast": {
+  "z": 4.48,
+  "near": "an explosion 4.2, a big drum hit 3.3, a deep cinematic boom 2.8, a cinematic hit with a long tail 2.6",
+  "ast": "Explosion 0.47, Burst, pop 0.22, Artillery fire 0.07, Eruption 0.06",
+  "p_real": 0.729
+ },
+ "explosion_small": {
+  "z": 2.41,
+  "near": "a big drum hit 3.5, a gunshot 3.4, an explosion 3.2, a door slam 2.7",
+  "ast": "Explosion 0.51, Burst, pop 0.32, Bang 0.11",
+  "p_real": 0.691
+ },
+ "explosion_big": {
+  "z": 3.15,
+  "near": "an explosion 3.0, a big drum hit 2.9, a cinematic hit with a long tail 2.8, a snare roll 2.7",
+  "ast": "Explosion 0.32, Music 0.12, Burst, pop 0.12, Sound effect 0.10",
+  "p_real": 0.965
+ },
+ "fire_ignite": {
+  "z": 1.41,
+  "near": "an explosion 3.3, a big drum hit 2.9, a kick drum 2.6, a heavy thud 2.6",
+  "ast": "Explosion 0.63, Burst, pop 0.28, Eruption 0.15",
+  "p_real": 0.623
+ },
+ "ice_cast": {
+  "z": 0.53,
+  "near": "a snare hit 4.0, crisp hi-hats 3.0, coins dropping 2.5, a snare roll 2.5",
+  "ast": "Breaking 0.11, Crack 0.06, Burst, pop 0.05",
+  "p_real": 0.586
+ },
+ "ice_hit": {
+  "z": 1.12,
+  "near": "a wooden block hit 2.8, a box lid closing 2.5, a punchy impact hit 2.4, a snare hit 2.2",
+  "ast": "Sound effect 0.20, Clang 0.07",
+  "p_real": 0.579
+ },
+ "freeze": {
+  "z": 0.6,
+  "near": "a snare roll 3.9, a snare hit 3.1, a cinematic hit with a long tail 2.6, an explosion 2.4",
+  "ast": "Sound effect 0.10",
+  "p_real": 0.748
+ },
+ "shatter": {
+  "z": 1.55,
+  "near": "a cinematic hit with a long tail 2.3, a snare hit 2.1, a snare roll 2.0, a crisp interface click 2.0",
+  "ast": "Chink, clink 0.27, Sound effect 0.18, Music 0.13, Breaking 0.11",
+  "p_real": 0.813
+ },
+ "wave_cast": {
+  "z": 0.82,
+  "near": "a snare roll 3.7, a cinematic hit with a long tail 3.1, an explosion 3.0, a snare hit 2.5",
+  "ast": "Machine gun 0.27, Gunshot, gunfire 0.24, Sound effect 0.13, Artillery fire 0.06",
+  "p_real": 0.78
+ },
+ "heal": {
+  "z": 1.1,
+  "near": "a snare roll 3.8, a snare hit 3.4, a synthesizer lead 2.4, a success chime 2.3",
+  "ast": "Music 0.43, Sound effect 0.10, Whoosh, swoosh, swish 0.07",
+  "p_real": 0.131
+ },
+ "blizzard_loop": {
+  "z": 3.27,
+  "near": "a downlifter falling sweep 3.6, an uplifter sweep 3.2, bubbles underwater 3.1, a gust of wind rushing past 3.0",
+  "ast": "Music 0.22, Eruption 0.07, Static 0.06",
+  "p_real": 0.186
+ },
+ "rock_cast": {
+  "z": 3.0,
+  "near": "a snare roll 3.4, a kick drum 3.1, a snare hit 2.8, a big drum hit 2.8",
+  "ast": "Door 0.19, Slam 0.08, Sliding door 0.06, Explosion 0.05",
+  "p_real": 0.647
+ },
+ "rock_hit": {
+  "z": 2.73,
+  "near": "a snare hit 2.5, a snare roll 2.3, a big drum hit 2.3, a cinematic hit with a long tail 2.1",
+  "ast": "Bang 0.29, Burst, pop 0.08, Explosion 0.07",
+  "p_real": 0.679
+ },
+ "spikes": {
+  "z": 3.65,
+  "near": "an explosion 3.6, a big drum hit 3.2, a snare roll 2.8, fireworks exploding 2.7",
+  "ast": "Explosion 0.37, Burst, pop 0.15, Sound effect 0.07, Bang 0.07",
+  "p_real": 0.855
+ },
+ "quake": {
+  "z": 2.56,
+  "near": "an explosion 3.2, a snare roll 3.0, a big drum hit 3.0, fireworks exploding 2.5",
+  "ast": "Explosion 0.52, Burst, pop 0.30, Music 0.14, Bang 0.09",
+  "p_real": 0.659
+ },
+ "shield_up": {
+  "z": 1.75,
+  "near": "a snare roll 3.3, a big drum hit 3.2, a snare hit 3.1, a cinematic hit with a long tail 2.9",
+  "ast": "Music 0.35, Bang 0.31, Timpani 0.17, Sound effect 0.16",
+  "p_real": 0.306
+ },
+ "zap1": {
+  "z": 2.62,
+  "near": "a snare hit 4.5, a snare roll 4.5, a kick drum 3.1, a box lid closing 3.0",
+  "ast": "Sound effect 0.28, Drum 0.27, Bang 0.26, Music 0.23",
+  "p_real": 0.119
+ },
+ "zap2": {
+  "z": 2.03,
+  "near": "a snare hit 5.4, a snare roll 5.2, a box lid closing 3.1, a kick drum 2.8",
+  "ast": "Sound effect 0.45, Bang 0.41, Grunt 0.09, Music 0.07",
+  "p_real": 0.05
+ },
+ "zap3": {
+  "z": 3.08,
+  "near": "a snare hit 4.5, a snare roll 4.2, a kick drum 2.9, a box lid closing 2.8",
+  "ast": "Bang 0.27, Sound effect 0.21, Thunk 0.06, Music 0.05",
+  "p_real": 0.041
+ },
+ "thunder": {
+  "z": 1.32,
+  "near": "a cinematic hit with a long tail 3.4, an explosion 3.4, a big drum hit 3.3, a deep cinematic boom 3.1",
+  "ast": "Explosion 0.40, Burst, pop 0.22, Sound effect 0.14, Bang 0.10",
+  "p_real": 0.817
+ },
+ "tornado_loop": {
+  "z": 3.74,
+  "near": "a gust of wind rushing past 3.4, cloth whipping through the air 3.0, a downlifter falling sweep 2.6, a snare roll 2.5",
+  "ast": "Eruption 0.52, Explosion 0.17, Music 0.05",
+  "p_real": 0.806
+ },
+ "dash": {
+  "z": 2.52,
+  "near": "a snare hit 3.4, an explosion 3.1, a snare roll 3.1, a punchy impact hit 2.7",
+  "ast": "Explosion 0.19, Gunshot, gunfire 0.17, Burst, pop 0.14, Artillery fire 0.13",
+  "p_real": 0.204
+ },
+ "jump": {
+  "z": -0.43,
+  "near": "a snare hit 4.8, a snare roll 4.0, a punchy impact hit 2.6, an explosion 2.6",
+  "ast": "Explosion 0.32, Burst, pop 0.19, Bang 0.13, Gunshot, gunfire 0.08",
+  "p_real": 0.248
+ },
+ "jump2": {
+  "z": 1.67,
+  "near": "a snare hit 3.5, a snare roll 3.1, a record scratch 2.9, a squishy wet squelch 2.6",
+  "ast": "Whip 0.23, Sound effect 0.12",
+  "p_real": 0.866
+ },
+ "land": {
+  "z": 2.76,
+  "near": "a punchy impact hit 3.5, a kick drum 3.3, a big drum hit 3.2, a snare hit 3.0",
+  "ast": "Knock 0.17, Sound effect 0.16, Thunk 0.13, Door 0.05",
+  "p_real": 0.836
+ },
+ "step1": {
+  "z": 1.27,
+  "near": "a snare hit 4.0, a kick drum 3.0, a box lid closing 2.9, a punchy impact hit 2.7",
+  "ast": "Sound effect 0.13, Bang 0.09, Fart 0.06",
+  "p_real": 0.543
+ },
+ "step2": {
+  "z": 1.31,
+  "near": "a snare hit 5.2, a kick drum 3.5, a snare roll 3.1, a punchy impact hit 3.0",
+  "ast": "Knock 0.09, Thunk 0.08, Bang 0.08, Sound effect 0.08",
+  "p_real": 0.304
+ },
+ "step3": {
+  "z": 0.95,
+  "near": "a snare hit 4.3, a kick drum 3.3, a punchy impact hit 3.2, a big drum hit 3.1",
+  "ast": "Thunk 0.08, Sound effect 0.07, Slam 0.07, Bang 0.06",
+  "p_real": 0.433
+ },
+ "step4": {
+  "z": 0.87,
+  "near": "a snare hit 5.0, a snare roll 3.8, a kick drum 3.6, a punchy kick drum pattern 3.1",
+  "ast": "Bang 0.10, Sound effect 0.10, Slam 0.09, Thunk 0.08",
+  "p_real": 0.319
+ },
+ "pad": {
+  "z": 2.41,
+  "near": "a snare roll 3.3, a fast whoosh 2.9, a cinematic hit with a long tail 2.9, a snare hit 2.7",
+  "ast": "Sound effect 0.15, Explosion 0.05, Smash, crash 0.05",
+  "p_real": 0.786
+ },
+ "hit": {
+  "z": 0.83,
+  "near": "a wooden block hit 2.9, a punchy impact hit 2.7, a punchy kick drum pattern 2.7, a snare hit 2.6",
+  "ast": "Sound effect 0.10, Music 0.09, Speech 0.08",
+  "p_real": 0.038
+ },
+ "crit": {
+  "z": 3.84,
+  "near": "a punchy impact hit 3.2, a wooden block hit 2.9, a box lid closing 2.8, a kick drum 2.7",
+  "ast": "Sound effect 0.49, Bang 0.24",
+  "p_real": 0.557
+ },
+ "kill": {
+  "z": 1.42,
+  "near": "a big drum hit 3.8, a cinematic hit with a long tail 3.7, a deep cinematic boom 3.1, a kick drum 3.0",
+  "ast": "Bang 0.47, Sound effect 0.20, Music 0.09",
+  "p_real": 0.906
+ },
+ "hurt": {
+  "z": 2.93,
+  "near": "a big drum hit 4.0, a kick drum 3.9, a punchy impact hit 3.4, a punchy kick drum pattern 3.3",
+  "ast": "Sound effect 0.18, Bang 0.12, Slam 0.08, Explosion 0.07",
+  "p_real": 0.544
+ },
+ "low_hp_loop": {
+  "z": 2.67,
+  "near": "a big drum hit 3.4, a kick drum 3.3, a punchy kick drum pattern 3.0, a deep cinematic boom 2.8",
+  "ast": "Knock 0.68, Heart sounds, heartbeat 0.09",
+  "p_real": 0.67
+ },
+ "death": {
+  "z": 2.14,
+  "near": "a cinematic hit with a long tail 3.6, a deep cinematic whoosh 2.5, a snare roll 2.5, a snare hit 2.4",
+  "ast": "Music 0.67, Sound effect 0.21, Explosion 0.13, Electronic music 0.07",
+  "p_real": 0.463
+ },
+ "orb1": {
+  "z": 1.98,
+  "near": "a kalimba note 3.6, a glass ting 2.7, a success chime 2.6, a celesta note 2.6",
+  "ast": "Clang 0.11, Ding 0.06, Music 0.05",
+  "p_real": 0.401
+ },
+ "orb2": {
+  "z": 1.89,
+  "near": "a kalimba note 3.4, a glass ting 2.8, an error buzz 2.4, a wooden block hit 2.3",
+  "ast": "Clang 0.26, Ding 0.19, Vehicle horn, car horn, honking 0.07",
+  "p_real": 0.463
+ },
+ "orb3": {
+  "z": 1.71,
+  "near": "a plucked synth arpeggio 3.1, a kalimba note 3.0, a glass ting 3.0, a wooden block hit 2.7",
+  "ast": "Clang 0.19, Ding 0.12, Sound effect 0.09, Music 0.06",
+  "p_real": 0.598
+ },
+ "ult_ready": {
+  "z": 1.62,
+  "near": "a cinematic hit with a long tail 3.4, a snare hit 2.8, a snare roll 2.7, a fast whoosh 2.4",
+  "ast": "Music 0.42, Whoosh, swoosh, swish 0.26, Sound effect 0.19, Television 0.12",
+  "p_real": 0.786
+ },
+ "ult_cast": {
+  "z": 3.58,
+  "near": "a cinematic hit with a long tail 4.1, epic trailer music 2.9, a big drum hit 2.9, a big braam 2.8",
+  "ast": "Bang 0.38, Explosion 0.37, Music 0.32, Burst, pop 0.25",
+  "p_real": 0.799
+ },
+ "cards": {
+  "z": 2.27,
+  "near": "a snare roll 3.4, a snare hit 2.5, a cinematic hit with a long tail 2.5, cheerful ukulele music 2.1",
+  "ast": "Music 0.30, Sound effect 0.23, Ding 0.19, Jingle, tinkle 0.06",
+  "p_real": 0.657
+ },
+ "card_pick": {
+  "z": 3.13,
+  "near": "a success chime 2.9, a plucked synth arpeggio 2.9, a kalimba note 2.8, cheerful ukulele music 2.5",
+  "ast": "Music 0.35, Ringtone 0.25, Sound effect 0.22, Ding 0.11",
+  "p_real": 0.569
+ },
+ "wave_start": {
+  "z": 3.95,
+  "near": "epic trailer music 2.9, a cinematic hit with a long tail 2.6, triumphant and heroic music 2.5, a snare roll 2.5",
+  "ast": "Music 0.70, Theme music 0.14, Television 0.09, Video game music 0.05",
+  "p_real": 0.516
+ },
+ "wave_clear": {
+  "z": 2.86,
+  "near": "inspirational corporate background music 2.6, cheerful ukulele music 2.5, triumphant and heroic music 2.5, uplifting and hopeful music 2.4",
+  "ast": "Music 0.80, Ringtone 0.19, Television 0.09, Video game music 0.08",
+  "p_real": 0.596
+ },
+ "victory": {
+  "z": 3.53,
+  "near": "triumphant and heroic music 3.4, strings ensemble 3.0, inspirational corporate background music 2.8, classical string quartet 2.7",
+  "ast": "Music 0.87, Sad music 0.09, Theme music 0.08, Background music 0.07",
+  "p_real": 0.715
+ },
+ "defeat": {
+  "z": 3.07,
+  "near": "strings ensemble 2.9, classical string quartet 2.5, dubstep music 2.4, cinematic orchestral music 2.4",
+  "ast": "Music 0.86, Sad music 0.13, Violin, fiddle 0.06, Musical instrument 0.05",
+  "p_real": 0.82
+ },
+ "ui_hover": {
+  "z": 0.97,
+  "near": "a wooden block hit 4.2, a punchy impact hit 3.0, a suction cup pop 2.6, a hammer hitting a nail 2.6",
+  "ast": "Sound effect 0.06",
+  "p_real": 0.706
+ },
+ "ui_click": {
+  "z": 1.42,
+  "near": "a wooden block hit 3.5, a kick drum 2.6, a glass ting 2.4, a punchy impact hit 2.3",
+  "ast": "Clang 0.22, Sound effect 0.19, Ding 0.09",
+  "p_real": 0.222
+ },
+ "ghoul1": {
+  "z": 5.52,
+  "near": "a cow mooing 2.6, a man shouting 2.6, a big braam 2.5, singing vocals 2.4",
+  "ast": "Sound effect 0.09, Chainsaw 0.07",
+  "p_real": 0.853
+ },
+ "ghoul2": {
+  "z": 4.51,
+  "near": "a man shouting 3.0, a cow mooing 2.7, singing vocals 2.7, a big braam 2.4",
+  "ast": "Sound effect 0.15, Grunt 0.07, Speech 0.06",
+  "p_real": 0.881
+ },
+ "ghoul3": {
+  "z": 5.3,
+  "near": "a snare roll 3.2, a record scratch 2.9, a snare hit 2.4, a cow mooing 2.4",
+  "ast": "Sound effect 0.22, Whir 0.09, Grunt 0.05",
+  "p_real": 0.942
+ },
+ "ghoul_attack": {
+  "z": 3.94,
+  "near": "a snare hit 2.8, a snare roll 2.6, a man shouting 2.6, a cinematic hit with a long tail 2.3",
+  "ast": "Sound effect 0.07, Sigh 0.06",
+  "p_real": 0.846
+ },
+ "ghoul_die1": {
+  "z": 3.0,
+  "near": "a cinematic hit with a long tail 2.8, a man shouting 2.4, a snare roll 2.4, an explosion 2.4",
+  "ast": "Sound effect 0.40, Grunt 0.21, Bang 0.08",
+  "p_real": 0.816
+ },
+ "ghoul_die2": {
+  "z": 3.48,
+  "near": "a snare roll 2.8, a record scratch 2.5, an explosion 2.5, a cinematic hit with a long tail 2.4",
+  "ast": "Sound effect 0.51, Grunt 0.13, Speech 0.05",
+  "p_real": 0.819
+ },
+ "djinn_cast": {
+  "z": 0.24,
+  "near": "a snare roll 3.3, a snare hit 3.1, a cinematic hit with a long tail 2.6, a box lid closing 2.1",
+  "ast": "Sound effect 0.51, Bang 0.25, Speech 0.21, Grunt 0.12",
+  "p_real": 0.574
+ },
+ "djinn_die": {
+  "z": 2.18,
+  "near": "an explosion 3.0, a downlifter falling sweep 2.7, a cinematic hit with a long tail 2.5, a man shouting 2.4",
+  "ast": "Sound effect 0.53, Whoosh, swoosh, swish 0.10, Grunt 0.07",
+  "p_real": 0.611
+ },
+ "div_roar": {
+  "z": 4.18,
+  "near": "a horse neighing 2.6, a cow mooing 2.6, a snare roll 2.5, an explosion 2.4",
+  "ast": "Explosion 0.73, Burst, pop 0.26, Eruption 0.08, Sound effect 0.07",
+  "p_real": 0.74
+ },
+ "div_slam": {
+  "z": 3.22,
+  "near": "a big drum hit 2.8, a cinematic hit with a long tail 2.6, an explosion 2.4, a heavy thud 2.3",
+  "ast": "Bang 0.41, Explosion 0.36, Burst, pop 0.20, Sound effect 0.10",
+  "p_real": 0.869
+ },
+ "div_step": {
+  "z": 2.92,
+  "near": "a kick drum 2.9, a wooden block hit 2.8, a snare hit 2.8, a snare roll 2.7",
+  "ast": "Sound effect 0.34, Bang 0.28",
+  "p_real": 0.313
+ },
+ "div_die": {
+  "z": 4.3,
+  "near": "an explosion 4.0, a big drum hit 3.1, a cinematic hit with a long tail 2.9, a deep cinematic boom 2.7",
+  "ast": "Explosion 0.59, Burst, pop 0.26, Sound effect 0.16, Eruption 0.10",
+  "p_real": 0.92
+ },
+ "boss_roar": {
+  "z": 3.83,
+  "near": "an explosion 3.1, a big braam 2.9, a cinematic hit with a long tail 2.5, a big drum hit 2.4",
+  "ast": "Explosion 0.83, Eruption 0.43, Burst, pop 0.41",
+  "p_real": 0.513
+ },
+ "boss_breath_loop": {
+  "z": 2.72,
+  "near": "bubbles underwater 2.6, a snare roll 2.5, a crackling fire 2.2, a gust of wind rushing past 2.1",
+  "ast": "Vehicle 0.19, Motorboat, speedboat 0.15, Boat, Water vehicle 0.10, Speech 0.06",
+  "p_real": 0.415
+ },
+ "boss_hurt": {
+  "z": 3.15,
+  "near": "an explosion 3.8, a cinematic hit with a long tail 3.0, a deep cinematic boom 2.9, a big drum hit 2.6",
+  "ast": "Explosion 0.82, Burst, pop 0.42, Sound effect 0.07, Bang 0.06",
+  "p_real": 0.783
+ },
+ "boss_die": {
+  "z": 4.02,
+  "near": "a big braam 2.8, an explosion 2.8, a cinematic hit with a long tail 2.8, aggressive music 2.2",
+  "ast": "Music 0.56, Explosion 0.53, Eruption 0.27, Burst, pop 0.12",
+  "p_real": 0.796
+ },
+ "orb_shot": {
+  "z": 2.95,
+  "near": "a snare hit 3.1, an explosion 3.0, a snare roll 2.8, a gunshot 2.8",
+  "ast": "Explosion 0.32, Burst, pop 0.21, Bang 0.10, Artillery fire 0.07",
+  "p_real": 0.64
+ },
+ "steam": {
+  "z": 2.29,
+  "near": "a snare roll 3.8, an explosion 3.6, a snare hit 3.4, a cinematic hit with a long tail 3.0",
+  "ast": "Burst, pop 0.25, Explosion 0.20, Sound effect 0.12, Bang 0.09",
+  "p_real": 0.616
+ },
+ "wind_loop": {
+  "z": 1.93,
+  "near": "ocean waves 3.3, bubbles underwater 2.9, a downlifter falling sweep 2.7, a gust of wind rushing past 2.4",
+  "ast": "Ocean 0.59, Waves, surf 0.47, Wind 0.40, Wind noise (microphone) 0.28",
+  "p_real": 0.551
+ }
+}
