@@ -1,5 +1,5 @@
 import { AddEquation, BufferAttribute, BufferGeometry, CanvasTexture, Color, DirectionalLight, DoubleSide, DynamicDrawUsage, Group, InstancedBufferAttribute, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, NoColorSpace, Object3D, PlaneGeometry, Quaternion, Ray, RepeatWrapping, Scene, SRGBColorSpace, Texture, TextureLoader, Vector3, Box3, Triangle, Sphere, type IUniform } from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { loadGlb } from '../core/glb';
 import { MeshBVH } from 'three-mesh-bvh';
 import { LIGHT, patch, U } from '../render/uniforms';
 import { clamp, rand, seeded, srand, TAU } from '../core/math';
@@ -28,7 +28,7 @@ export class Level {
     this.mats.set(key, m); return m;
   }
   async load(scene: Scene, onP: (k: number) => void) {
-    const [g, info] = await Promise.all([new GLTFLoader().loadAsync('/models/level.glb', (e) => onP(clamp(e.loaded / 7e6))), fetch('/models/level.json').then((r) => r.json() as Promise<LevelInfo>)]);
+    const [g, info] = await Promise.all([loadGlb('level', (b) => onP(clamp(b / (import.meta.env.PROD ? 2.6e6 : 7e6)))), fetch('/models/level.json').then((r) => r.json() as Promise<LevelInfo>)]);
     this.info = info; const lm = this.tex('lightmap', false, 1); lm.anisotropy = 4; lm.flipY = false; U.uLM.value = lm; scene.add(this.group);
     let colG: BufferGeometry | null = null; const meshes: Mesh[] = []; g.scene.updateMatrixWorld(true); g.scene.traverse((o) => { if (o instanceof Mesh) meshes.push(o); });
     for (const m of meshes) {

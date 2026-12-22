@@ -1,17 +1,18 @@
 import { Vector3, type Camera } from 'three';
 import { clamp, damp, rand } from '../core/math';
+declare const __V__: string;
 interface Def { file: string; gain?: number; loop?: boolean; loopStart?: number; loopEnd?: number; bpm?: number }
 interface Loop { src: AudioBufferSourceNode; g: GainNode; stop: (t?: number) => void }
 /** Звук: эффекты с положением в мире и музыка слоями. */
 export class Sound {
   ctx: AudioContext | null = null; private man: { sfx: Record<string, Def>; music: Record<string, Def> } | null = null; private raw = new Map<string, ArrayBuffer>(); private buf = new Map<string, AudioBuffer>(); private master!: GainNode; private sfxG!: GainNode; private musG!: GainNode; private comp!: DynamicsCompressorNode; private last = new Map<string, number>(); private voices = 0;
   vol = { master: 0.8, music: 0.6, sfx: 0.9 }; private mus = new Map<string, Loop>(); private want: Record<string, number> = {}; private lvl: Record<string, number> = {}; private lp!: BiquadFilterNode; private duck = 1;
-  async preload() { try { this.man = await (await fetch('/audio/manifest.json')).json(); const all = [...Object.entries(this.man!.sfx), ...Object.entries(this.man!.music)]; await Promise.all(all.map(async ([k, d]) => { try { const r = await fetch('/audio/' + d.file); if (r.ok) this.raw.set(k, await r.arrayBuffer()); } catch { /* файла нет — тишина */ } })); if (this.ctx) await this.decode(); } catch { /* звук необязателен */ } }
+  async preload() { try { this.man = await (await fetch('/audio/manifest.json?v=' + __V__)).json(); const all = [...Object.entries(this.man!.sfx), ...Object.entries(this.man!.music)]; await Promise.all(all.map(async ([k, d]) => { try { const r = await fetch('/audio/' + d.file + '?v=' + __V__); if (r.ok) this.raw.set(k, await r.arrayBuffer()); } catch { /* файла нет — тишина */ } })); if (this.ctx) await this.decode(); } catch { /* звук необязателен */ } }
   /** вызывать из клика */
   start() {
     if (this.ctx) { void this.ctx.resume(); return; } const c = (this.ctx = new AudioContext({ latencyHint: 'interactive' })); this.master = c.createGain(); this.sfxG = c.createGain(); this.musG = c.createGain(); this.lp = c.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 20000; this.comp = c.createDynamicsCompressor(); this.comp.threshold.value = -14; this.comp.ratio.value = 5; this.comp.attack.value = 0.003; this.comp.release.value = 0.2; this.sfxG.connect(this.lp); this.musG.connect(this.lp); this.lp.connect(this.master); this.master.connect(this.comp); this.comp.connect(c.destination); this.apply(); void this.decode();
   }
-  apply() { if (!this.ctx) return; const t = this.ctx.currentTime; this.master.gain.setTargetAtTime(this.vol.master, t, 0.05); this.sfxG.gain.setTargetAtTime(this.vol.sfx, t, 0.05); this.musG.gain.setTargetAtTime(this.vol.music * 0.6, t, 0.05); }
+  apply() { if (!this.ctx) return; const t = this.ctx.currentTime; this.master.gain.setTargetAtTime(this.vol.master, t, 0.05); this.sfxG.gain.setTargetAtTime(this.vol.sfx, t, 0.05); this.musG.gain.setTargetAtTime(this.vol.music * 0.85, t, 0.05); }
   private async decode() { for (const [k, a] of [...this.raw]) { this.raw.delete(k); try { this.buf.set(k, await this.ctx!.decodeAudioData(a)); } catch { /* пропуск */ } } }
   private L = new Vector3(); private R = new Vector3(1, 0, 0);
   listener(cam: Camera) { this.L.copy(cam.position); this.R.set(1, 0, 0).applyQuaternion(cam.quaternion); }

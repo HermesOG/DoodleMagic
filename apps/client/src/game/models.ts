@@ -1,5 +1,5 @@
 import { AnimationClip, AnimationMixer, Color, Group, LoopOnce, Mesh, MeshStandardMaterial, Object3D, SkinnedMesh, type AnimationAction, type IUniform } from 'three';
-import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js'; import { loadGlb } from '../core/glb';
 import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
 import { patch } from '../render/uniforms';
 export const MODELS = ['ghoul', 'djinn', 'div', 'azhdaha_head', 'azhdaha_seg', 'azhdaha_tail', 'mage', 'hands'] as const;
@@ -10,7 +10,7 @@ const BASE: Skin = { body: { color: '#2a2530', rough: 0.55 }, glow: { color: '#1
 export interface Actor { root: Group; mixer: AnimationMixer; acts: Record<string, AnimationAction>; dis: IUniform<number>; flash: IUniform<number>; frost: IUniform<number>; mats: MeshStandardMaterial[]; bones: Record<string, Object3D>; cur: string; play(n: string, o?: { fade?: number; once?: boolean; rate?: number }): void; glow(k: number): void; }
 /** Загрузка моделей; если файла нет — простая замена, игра не ломается. */
 export class Models {
-  private g = new Map<string, GLTF>(); async load(onP: (k: number) => void) { const l = new GLTFLoader(); let n = 0; await Promise.all(MODELS.map(async (m) => { try { this.g.set(m, await l.loadAsync(`/models/${m}.glb`)); } catch { console.info('нет модели', m); } onP(++n / MODELS.length); })); }
+  private g = new Map<string, GLTF>(); async load(onP: (k: number) => void) { let n = 0; await Promise.all(MODELS.map(async (m) => { try { this.g.set(m, await loadGlb(m)); } catch { console.info('нет модели', m); } onP(++n / MODELS.length); })); }
   has(m: ModelId) { return this.g.has(m); }
   make(id: ModelId, skin: Skin = {}, o: { rim?: number; shadow?: boolean } = {}): Actor {
     const g = this.g.get(id); const root = new Group(); const mats: MeshStandardMaterial[] = [], bones: Record<string, Object3D> = {}; const dis = { value: 0 }, flash = { value: 0 }, frost = { value: 0 }; let clips: AnimationClip[] = []; const cache = new Map<string, MeshStandardMaterial>();
